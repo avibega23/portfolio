@@ -3,6 +3,7 @@ import { Schibsted_Grotesk } from "next/font/google";
 import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ThemeScript } from "@/components/theme/theme-script";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const schibstedGrotesk = Schibsted_Grotesk({
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
           {children}
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
