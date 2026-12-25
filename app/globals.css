@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary-white: #f3f3f1;
+  --primary-black: #0c0e10;
+  --secondary-white: #e8e8e4;
+  --secondary-black: #596268;
+  --ink: #32383c;
+
+  --background: var(--primary-white);
+  --foreground: var(--ink);
+  --secondary: var(--secondary-white);
+  --muted: var(--secondary-black);
+  --selection-bg: var(--primary-black);
+  --selection-fg: var(--primary-white);
+  color-scheme: light;
+}
+
+.dark {
+  --background: var(--primary-black);
+  --foreground: var(--primary-white);
+  --secondary: #1b1f22;
+  --muted: #b3b8bc;
+  --selection-bg: var(--primary-white);
+  --selection-fg: var(--primary-black);
+  color-scheme: dark;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-primary-white: var(--primary-white);
+  --color-primary-black: var(--primary-black);
+  --color-secondary-white: var(--secondary-white);
+  --color-secondary-black: var(--secondary-black);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-schibsted);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+}
+
+@property --silver-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.avatar-frame,
+.avatar-frame img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.avatar-ring {
+  background: conic-gradient(
+    from var(--silver-angle),
+    #8d959c,
+    #f7f8f9,
+    #6f787f,
+    #d5d9dd,
+    #9aa3aa,
+    #f7f8f9,
+    #8d959c
+  );
+}
+
+.avatar-frame:hover .avatar-ring {
+  animation: silver-shift 1.4s linear infinite;
+}
+
+@keyframes silver-shift {
+  to {
+    --silver-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-frame:hover .avatar-ring {
+    animation: none;
+  }
 }
