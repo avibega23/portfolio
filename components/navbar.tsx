@@ -3,7 +3,6 @@ import { ThemeSwitch } from "@/components/theme/theme-switch";
 
 const routes = {
   home: "/",
-  work: "/work",
   projects: "/projects",
   blog: "/blog",
   journal: "/journal",
