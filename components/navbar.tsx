@@ -11,7 +11,7 @@ const routes = {
 
 const Navbar = () => {
   return (
-    <nav className="w-full bg-background dark:border-zinc-800 max-w-2xl mx-auto px-4">
+    <nav className="w-full bg-background dark:border-stone-800 max-w-2xl mx-auto px-4">
       <div className="mx-auto flex h-16 w-full max-w-2xl items-center justify-between ">
         <nav className="flex items-center gap-4">
           {Object.entries(routes).map(([name, href]) => (

@@ -56,7 +56,7 @@ const Experience = async () => {
   const nowMonth = currentMonthKey(new Date());
 
   return (
-    <section className="flex w-full flex-col pb-16">
+    <section className="flex w-full flex-col pb-12 pt-2">
       <span className="pb-3 text-xs font-semibold tracking-[0.14em] text-muted">
         EXPERIENCE
       </span>
