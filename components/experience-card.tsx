@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import type { ExperienceLink } from "@/lib/experience";
 import { cn } from "@/lib/utils";
 
 type ExperienceCardProps = {
@@ -12,6 +13,7 @@ type ExperienceCardProps = {
   duration: string;
   description: string;
   logo?: string;
+  links?: ExperienceLink[];
 };
 
 export function ChevronIcon({ className }: { className?: string }) {
@@ -69,7 +71,10 @@ export function ExperienceCard({
   duration,
   description,
   logo,
+  links,
 }: ExperienceCardProps) {
+  const visibleLinks =
+    links?.filter((link) => Boolean(link.name && link.url)) ?? [];
   const [open, setOpen] = useState(false);
   const reduceMotion = useReducedMotion();
   const panelId = useId();
@@ -132,6 +137,7 @@ export function ExperienceCard({
         }}
         transition={transition}
         aria-hidden={!open}
+        inert={!open}
         className="overflow-hidden"
       >
         <div className="pt-1 pb-4 pl-[3.25rem]">
@@ -151,6 +157,34 @@ export function ExperienceCard({
           >
             {description}
           </motion.p>
+          {visibleLinks.length > 0 ? (
+            <motion.div
+              initial={false}
+              animate={{ y: open ? 0 : 6, opacity: open ? 1 : 0 }}
+              transition={
+                reduceMotion
+                  ? { duration: 0 }
+                  : {
+                      duration: 0.32,
+                      ease: [0.22, 1, 0.36, 1],
+                      delay: open ? 0.08 : 0,
+                    }
+              }
+              className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2"
+            >
+              {visibleLinks.map((link) => (
+                <a
+                  key={`${link.name}-${link.url}`}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm tracking-[-0.01em] text-muted underline decoration-foreground/25 underline-offset-[5px] transition-[color,text-decoration-color,text-underline-offset] duration-200 hover:text-foreground hover:decoration-foreground/70 hover:underline-offset-[3px] focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                >
+                  {link.name}
+                </a>
+              ))}
+            </motion.div>
+          ) : null}
         </div>
       </motion.div>
     </article>

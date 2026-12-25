@@ -7,6 +7,7 @@ import { ResumeIcon } from "@/components/icons/brand-icons";
 import { HireMeButton } from "@/components/hire-me-button";
 import { SocialLinks } from "@/components/social-links";
 import { Magnetic } from "@/components/ui/magnetic";
+import { currentFocus } from "@/lib/focus";
 import type { SocialProfiles } from "@/lib/social-profiles";
 
 const roles = ["an engineer", "a developer", "a polymath", "a tech nerd"];
@@ -102,10 +103,18 @@ const Header = ({ profiles }: { profiles: SocialProfiles | null }) => {
             </p>
           </div>
         </div>
-        <p className="max-w-xl text-sm leading-relaxed text-muted">
-          Love to build and learn stuff related to computers, physics, and
-          maths.
-        </p>
+        <div className="flex max-w-xl flex-col gap-1.5">
+          <p className="text-sm leading-relaxed text-muted">
+            Love to build and learn stuff related to computers, physics, and
+            maths.
+          </p>
+          <p className="text-sm leading-relaxed">
+            <span className="text-muted">{currentFocus.lead} </span>
+            <span className="font-semibold tracking-[-0.01em] text-foreground">
+              {currentFocus.target}
+            </span>
+          </p>
+        </div>
 
         <div className=" flex flex-wrap items-center gap-2">
           <Magnetic springOptions={{ bounce: 0 }} intensity={0.3}>

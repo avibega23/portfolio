@@ -74,6 +74,7 @@ const Experience = async () => {
             )}
             description={experience.description}
             logo={experience.logo}
+            links={experience.links}
           />
         ))}
       </div>

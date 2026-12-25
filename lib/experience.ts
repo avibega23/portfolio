@@ -1,3 +1,8 @@
+export type ExperienceLink = {
+  name: string;
+  url: string;
+};
+
 export type Experience = {
   id: string;
   company: string;
@@ -6,7 +11,7 @@ export type Experience = {
   end: string | null;
   description: string;
   logo?: string;
-  links?: string[];
+  links?: ExperienceLink[];
 };
 
 export const experiences: Experience[] = [
@@ -19,7 +24,16 @@ export const experiences: Experience[] = [
     description:
       "I built BSBH Mess Rec, a mess and canteen system for Baba Banda Singh Bahadur Hostel at Punjabi University. Students use the app to mark diets, order food, and track bills, while the admin dashboard handles records, orders, and day-to-day mess operations. The beta launched on campus in November 2026.",
     logo: "/experience/bsbh-mess.png",
-    links: ["https://bsbhmess.com"],
+    links: [
+      {
+        name: "Website",
+        url: "https://bsbhmess.com",
+      },
+      {
+        name: "App Link (Android)",
+        url: "https://play.google.com/store/search?q=bsbh%20mess%20rec&c=apps&hl=en_IN",
+      },
+    ],
   },
   {
     id: "freelance",
