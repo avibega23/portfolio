@@ -146,7 +146,7 @@ export function ProjectDialog({
                   loop
                   playsInline
                   preload="auto"
-                  className="h-full w-full object-cover"
+                  className={`h-full w-full object-cover ${project.videoClassName ?? ""}`}
                 />
               ) : project.image ? (
                 <Image
@@ -175,7 +175,7 @@ export function ProjectDialog({
               <div className="flex items-start justify-between gap-3">
                 <h2
                   id={titleId}
-                  className="min-w-0 text-[15px] font-semibold tracking-[-0.02em] text-foreground"
+                    className="min-w-0 text-[16px] font-semibold tracking-[-0.02em] text-foreground"
                 >
                   {project.title}
                 </h2>
@@ -235,7 +235,7 @@ export function ProjectDialog({
                 </div>
               </div>
 
-              <p className="mt-1.5 text-sm leading-6 tracking-[-0.011em] text-foreground/85">
+              <p className="mt-1.5 text-[15px] leading-6 tracking-[-0.011em] text-foreground">
                 {project.details ?? project.description}
               </p>
 
@@ -247,7 +247,7 @@ export function ProjectDialog({
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${project.title} on GitHub`}
-                      className="inline-flex min-h-8 items-center gap-1.5 text-xs font-medium tracking-[-0.01em] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                      className="inline-flex min-h-8 items-center gap-1.5 text-[13px] font-medium tracking-[-0.01em] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
                     >
                       <GitHubOutlineIcon className="h-3.5 w-3.5" />
                       GitHub
@@ -259,7 +259,7 @@ export function ProjectDialog({
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${project.title} live site`}
-                      className="inline-flex min-h-8 items-center gap-1.5 text-xs font-medium tracking-[-0.01em] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                      className="inline-flex min-h-8 items-center gap-1.5 text-[13px] font-medium tracking-[-0.01em] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
                     >
                       <GlobeIcon className="h-3.5 w-3.5" />
                       View

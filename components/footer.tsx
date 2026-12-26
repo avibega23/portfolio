@@ -58,7 +58,7 @@ export function Footer() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm tracking-[-0.015em] text-muted transition-colors duration-200 hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                  className="text-[13px] tracking-[-0.015em] text-muted transition-colors duration-200 hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
                 >
                   {link.label}
                 </Link>
@@ -88,7 +88,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 flex items-center justify-between gap-4">
-          <p className="min-w-0 text-xs tracking-[-0.01em] text-muted">
+          <p className="min-w-0 text-[13px] tracking-[-0.01em] text-muted">
             © 2027 Avinoor Singh. All rights reserved.
           </p>
           <VisitorCount />

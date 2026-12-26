@@ -7,7 +7,7 @@
   --primary-black: #292524;
   --secondary-white: #f5f5f4;
   --secondary-black: #888581;
-  --ink: #57534d;
+  --ink: #44403c;
 
   --background: var(--primary-white);
   --foreground: var(--ink);
@@ -32,8 +32,9 @@
 }
 
 .dark {
+  --ink: #e7e5e4;
   --background: #0c0a09;
-  --foreground: #d6d3d1;
+  --foreground: var(--ink);
   --secondary: #1c1917;
   --muted: #a8a29e;
   --selection-bg: #fafaf9;

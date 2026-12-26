@@ -33,15 +33,17 @@ export function VisitorCount() {
     };
   }, []);
 
+  if (count === null || count < 1000) return null;
+
   return (
     <Tooltip label="Visitors" side="top">
       <button
         type="button"
-        aria-label={count === null ? "visitors" : `${count} visitors`}
-        className="inline-flex cursor-default items-center gap-1.5 text-xs tracking-[-0.01em] text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+        aria-label={`${count} visitors`}
+        className="inline-flex cursor-default items-center gap-1.5 text-[13px] tracking-[-0.01em] text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
       >
         <EyeIcon className="h-3.5 w-3.5" />
-        {count === null ? null : <span>{count.toLocaleString("en-US")}</span>}
+        <span>{count.toLocaleString("en-US")}</span>
       </button>
     </Tooltip>
   );

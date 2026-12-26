@@ -40,16 +40,16 @@ function RoleRotator() {
 
   return (
     <span
-      className="inline-flex items-center gap-1 leading-none text-muted"
+      className="inline-flex items-center gap-1 leading-none text-foreground"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
       <span>I am</span>
-      <span className="relative inline-flex h-[1.25em] min-w-[8.5rem] items-center overflow-hidden">
+      <span className="relative inline-flex h-[1.25em] min-w-[9.25rem] items-center overflow-hidden">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={role}
-            className="absolute inset-y-0 left-0 flex items-center font-semibold text-muted dark:text-muted"
+            className="absolute inset-y-0 left-0 flex items-center font-semibold text-foreground"
             initial={reduceMotion ? false : { y: 14, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={reduceMotion ? undefined : { y: -14, opacity: 0 }}
@@ -89,20 +89,20 @@ const Header = ({ profiles }: { profiles: SocialProfiles | null }) => {
           </div>
 
           <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">
+            <h1 className="text-[29px] leading-none font-bold tracking-[-0.03em] text-primary-black dark:text-primary-white">
               Avinoor Singh
             </h1>
-            <p className="mt-1 text-base">
+            <p className="mt-1.5 text-[17px] leading-none">
               <RoleRotator />
             </p>
           </div>
         </div>
         <div className="flex max-w-xl flex-col gap-1.5">
-          <p className="text-sm leading-relaxed text-muted">
-            Love to build and learn stuff related to computers, physics, and
-            maths.
+          <p className="text-[15px] leading-relaxed text-foreground">
+            I build software, automate things and explore the intersection of
+            computer science, physics and mathematics.{" "}
           </p>
-          <p className="text-sm leading-relaxed">
+          <p className="text-[15px] leading-relaxed">
             <span className="text-muted">{currentFocus.lead} </span>
             <span className="font-semibold tracking-[-0.01em] text-foreground">
               {currentFocus.target}
@@ -115,7 +115,7 @@ const Header = ({ profiles }: { profiles: SocialProfiles | null }) => {
             <MotionLink
               href="/resume"
               whileHover={reduceMotion ? undefined : buttonMotion}
-              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-primary-black px-3 py-2 text-xs font-medium text-primary-white transition-colors dark:bg-primary-white dark:text-primary-black"
+              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-transparent px-3 py-2 text-xs font-medium text-foreground outline outline-1 -outline-offset-[0.5px] outline-foreground/20 transition-colors hover:bg-secondary"
             >
               <ResumeIcon className="block h-3.5 w-3.5 shrink-0" />
               <span className="inline-flex items-center leading-none">

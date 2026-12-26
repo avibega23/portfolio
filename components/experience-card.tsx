@@ -99,20 +99,20 @@ export function ExperienceCard({
         <CompanyIcon company={company} logo={logo} />
 
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px] font-semibold tracking-[-0.02em] text-foreground">
+          <span className="block truncate text-[16px] font-semibold tracking-[-0.02em] text-foreground">
             {company}
           </span>
-          <span className="mt-0.5 block truncate text-sm text-muted">
+          <span className="mt-0.5 block truncate text-[13px] text-muted">
             {role}
           </span>
         </span>
 
         <span className="flex shrink-0 items-center gap-2.5">
           <span className="text-right">
-            <span className="block text-xs font-medium tracking-[-0.01em] text-muted">
+            <span className="block text-[13px] font-medium tracking-[-0.01em] text-muted">
               {period}
             </span>
-            <span className="mt-0.5 block text-[11px] text-muted/80">
+            <span className="mt-0.5 block text-[13px] text-muted">
               {duration}
             </span>
           </span>
@@ -153,7 +153,7 @@ export function ExperienceCard({
                     delay: open ? 0.04 : 0,
                   }
             }
-            className="w-full text-[15px] leading-7 tracking-[-0.011em] text-foreground/85"
+            className="w-full text-[15px] leading-7 tracking-[-0.011em] text-foreground"
           >
             {description}
           </motion.p>
@@ -178,7 +178,7 @@ export function ExperienceCard({
                   href={link.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-sm tracking-[-0.01em] text-muted underline decoration-foreground/25 underline-offset-[5px] transition-[color,text-decoration-color,text-underline-offset] duration-200 hover:text-foreground hover:decoration-foreground/70 hover:underline-offset-[3px] focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                  className="text-[13px] tracking-[-0.01em] text-muted underline decoration-foreground/25 underline-offset-[5px] transition-[color,text-decoration-color,text-underline-offset] duration-200 hover:text-foreground hover:decoration-foreground/70 hover:underline-offset-[3px] focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
                 >
                   {link.name}
                 </a>

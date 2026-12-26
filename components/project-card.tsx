@@ -14,7 +14,6 @@ import {
   ProjectDialog,
   projectGrowTransition,
 } from "@/components/project-dialog";
-import { Tooltip } from "@/components/ui/tooltip";
 import type { Project } from "@/lib/projects";
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -115,64 +114,44 @@ export function ProjectCard({ project }: { project: Project }) {
                 aria-hidden="true"
                 className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-200 ${
                   previewing ? "opacity-100" : "opacity-0"
-                }`}
+                } ${project.videoClassName ?? ""}`}
               />
             ) : null}
           </span>
         </motion.button>
 
-        <motion.div layout className="px-1.5 pt-2 pb-1.5">
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <h3 className="truncate text-[15px] font-semibold tracking-[-0.02em] text-foreground">
-                {project.title}
-              </h3>
-              <p className="mt-0.5 line-clamp-2 text-sm leading-5 text-muted">
-                {project.description}
-              </p>
-            </div>
+        <motion.div layout className="px-1.5 pt-2.5 pb-2">
+          <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-foreground">
+            {project.title}
+          </h3>
+          <p className="mt-1 line-clamp-2 min-h-10 text-[13px] leading-5 text-muted">
+            {project.description}
+          </p>
 
-            <div className="hidden shrink-0 items-center gap-1.5 pt-0.5 sm:flex">
-              {project.github ? (
-                <Tooltip label="GitHub" side="top">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${project.title} on GitHub`}
-                    className="text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
-                  >
-                    <GitHubOutlineIcon className="h-4 w-4" />
-                  </a>
-                </Tooltip>
-              ) : null}
-              {project.live ? (
-                <Tooltip label="Live" side="top">
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${project.title} live site`}
-                    className="text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
-                  >
-                    <GlobeIcon className="h-4 w-4" />
-                  </a>
-                </Tooltip>
-              ) : null}
-            </div>
-          </div>
+          {project.stack?.length ? (
+            <ul className="mt-2.5 flex flex-wrap gap-1.5">
+              {project.stack.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-md bg-secondary px-1.5 py-0.5 text-[12px] tracking-[-0.01em] text-muted"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          ) : null}
 
           {project.github || project.live ? (
-            <div className="mt-2 flex items-center gap-3 sm:hidden">
+            <div className="mt-2.5 flex items-center gap-4">
               {project.github ? (
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${project.title} on GitHub`}
-                  className="inline-flex min-h-8 items-center gap-1.5 text-xs font-medium tracking-[-0.01em] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                  className="inline-flex min-h-9 items-center gap-1.5 text-[14px] font-medium tracking-[-0.01em] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
                 >
-                  <GitHubOutlineIcon className="h-3.5 w-3.5" />
+                  <GitHubOutlineIcon className="h-4 w-4" />
                   GitHub
                 </a>
               ) : null}
@@ -182,9 +161,9 @@ export function ProjectCard({ project }: { project: Project }) {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${project.title} live site`}
-                  className="inline-flex min-h-8 items-center gap-1.5 text-xs font-medium tracking-[-0.01em] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                  className="inline-flex min-h-9 items-center gap-1.5 text-[14px] font-medium tracking-[-0.01em] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
                 >
-                  <GlobeIcon className="h-3.5 w-3.5" />
+                  <GlobeIcon className="h-4 w-4" />
                   View
                 </a>
               ) : null}

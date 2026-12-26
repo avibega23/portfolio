@@ -89,7 +89,7 @@ export async function LeetCodeContributions() {
 
       <div className="rounded-xl border border-foreground/15 bg-background p-3">
         <div className="mb-3 flex items-baseline justify-between gap-3">
-          <p className="text-sm tracking-[-0.015em] text-muted">
+          <p className="text-[13px] tracking-[-0.015em] text-muted">
             <span className="font-semibold text-foreground">
               {total.toLocaleString("en-US")}
             </span>{" "}
@@ -99,10 +99,10 @@ export async function LeetCodeContributions() {
             href={`https://leetcode.com/u/${LEETCODE_USERNAME}`}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex items-center text-sm tracking-[-0.015em] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+            className="group inline-flex items-center text-[13px] tracking-[-0.015em] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
           >
             {LEETCODE_USERNAME}
-            <span className="inline-flex w-0 translate-x-[-2px] translate-y-[2px] overflow-hidden opacity-0 transition-[width,margin,opacity,transform] duration-200 ease-out group-hover:ml-1 group-hover:w-3.5 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:ml-1 group-focus-visible:w-3.5 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none">
+            <span className="ml-1 inline-flex w-3.5 translate-x-0 translate-y-0 overflow-hidden opacity-100 sm:ml-0 sm:w-0 sm:translate-x-[-2px] sm:translate-y-[2px] sm:opacity-0 sm:transition-[width,margin,opacity,transform] sm:duration-200 sm:ease-out sm:group-hover:ml-1 sm:group-hover:w-3.5 sm:group-hover:translate-x-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-visible:ml-1 sm:group-focus-visible:w-3.5 sm:group-focus-visible:translate-x-0 sm:group-focus-visible:translate-y-0 sm:group-focus-visible:opacity-100 motion-reduce:transition-none">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"

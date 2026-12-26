@@ -1,4 +1,4 @@
 export const currentFocus = {
-  lead: "Currently focused on",
-  target: "My Portfolio",
+  lead: "Currently Building",
+  target: "BSBH Mess Rec",
 } as const;

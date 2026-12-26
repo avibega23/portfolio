@@ -26,16 +26,16 @@ export function ExperienceFallback() {
           <div key={experience.id} className="flex items-center gap-3">
             <CompanyIcon company={experience.company} logo={experience.logo} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[15px] font-semibold tracking-[-0.02em] text-foreground">
+              <p className="truncate text-[16px] font-semibold tracking-[-0.02em] text-foreground">
                 {experience.company}
               </p>
-              <p className="mt-0.5 truncate text-sm text-muted">
+              <p className="mt-0.5 truncate text-[13px] text-muted">
                 {experience.role}
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-2.5">
               <div className="text-right">
-                <p className="text-xs font-medium tracking-[-0.01em] text-muted">
+                <p className="text-[13px] font-medium tracking-[-0.01em] text-muted">
                   {formatExperiencePeriod(experience.start, experience.end)}
                 </p>
                 <span className="mt-0.5 ml-auto block h-[11px] w-8 rounded-full bg-secondary" />
