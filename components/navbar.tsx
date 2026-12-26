@@ -1,5 +1,9 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ThemeSwitch } from "@/components/theme/theme-switch";
+import { cn } from "@/lib/utils";
 
 const routes = {
   home: "/",
@@ -9,25 +13,53 @@ const routes = {
   resume: "/resume",
 };
 
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener("scroll", onStoreChange, { passive: true });
+  return () => window.removeEventListener("scroll", onStoreChange);
+}
+
+function getScrolled() {
+  return window.scrollY > 6;
+}
+
 const Navbar = () => {
+  const scrolled = useSyncExternalStore(subscribe, getScrolled, () => false);
+
   return (
-    <nav className="w-full bg-background dark:border-stone-800 max-w-2xl mx-auto px-4">
-      <div className="mx-auto flex h-16 w-full max-w-2xl items-center justify-between ">
-        <nav className="flex items-center gap-4">
-          {Object.entries(routes).map(([name, href]) => (
-            <Link
-              key={href}
-              href={href}
-              className="text-sm text-muted font-semibold"
-            >
-              {name[0].toUpperCase() + name.slice(1)}
-            </Link>
-          ))}
-        </nav>
-        <div className="flex shrink-0 items-center gap-2">
-          <ThemeSwitch />
+    <nav className="sticky top-0 z-40 mx-auto w-full max-w-2xl">
+      <div
+        className={cn(
+          "relative z-10 px-4 transition-[backdrop-filter] duration-300 ease-out",
+          scrolled
+            ? "bg-background/88 backdrop-blur-md"
+            : "bg-background",
+        )}
+      >
+        <div className="flex h-16 w-full items-center justify-between">
+          <nav className="flex items-center gap-4">
+            {Object.entries(routes).map(([name, href]) => (
+              <Link
+                key={href}
+                href={href}
+                className="text-sm font-semibold text-muted"
+              >
+                {name[0].toUpperCase() + name.slice(1)}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex shrink-0 items-center gap-2">
+            <ThemeSwitch />
+          </div>
         </div>
       </div>
+
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-x-0 top-full z-0 h-6 bg-linear-to-b from-background/70 to-transparent backdrop-blur-sm transition-opacity duration-300 ease-out [mask-image:linear-gradient(to_bottom,black,transparent)]",
+          scrolled ? "opacity-100" : "opacity-0",
+        )}
+      />
     </nav>
   );
 };

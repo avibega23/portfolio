@@ -83,7 +83,7 @@ export function ContributionDay({
         ? createPortal(
             <span
               role="tooltip"
-              className="pointer-events-none fixed z-50 inline-flex -translate-x-1/2 -translate-y-[calc(100%+8px)] items-center justify-center whitespace-nowrap rounded-md bg-primary-black px-2 py-1 text-center text-xs font-medium text-primary-white dark:bg-primary-white dark:text-primary-black"
+              className="pointer-events-none fixed z-[80] inline-flex -translate-x-1/2 -translate-y-[calc(100%+8px)] items-center justify-center whitespace-nowrap rounded-md bg-primary-black px-2 py-1 text-center text-xs font-medium text-primary-white dark:bg-primary-white dark:text-primary-black"
               style={{ left: coords.left, top: coords.top }}
             >
               {label}

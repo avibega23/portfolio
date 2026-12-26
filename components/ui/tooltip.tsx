@@ -22,7 +22,7 @@ export function Tooltip({
       <span
         role="tooltip"
         className={cn(
-          "pointer-events-none absolute left-1/2 z-50 inline-flex -translate-x-1/2 items-center justify-center whitespace-nowrap rounded-md bg-primary-black px-2 py-1 text-center text-xs font-medium text-primary-white opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-has-[:focus-visible]:opacity-100 motion-reduce:transition-none max-sm:left-auto max-sm:right-0 max-sm:translate-x-0 dark:bg-primary-white dark:text-primary-black",
+          "pointer-events-none absolute left-1/2 z-[80] inline-flex -translate-x-1/2 items-center justify-center whitespace-nowrap rounded-md bg-primary-black px-2 py-1 text-center text-xs font-medium text-primary-white opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-has-[:focus-visible]:opacity-100 motion-reduce:transition-none max-sm:left-auto max-sm:right-0 max-sm:translate-x-0 dark:bg-primary-white dark:text-primary-black",
           isTop ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]",
         )}
       >
