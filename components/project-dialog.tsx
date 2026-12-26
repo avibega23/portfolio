@@ -162,7 +162,7 @@ export function ProjectDialog({
 
             <motion.div
               layout
-              className="flex items-start justify-between gap-3 px-2 pt-3 pb-2"
+              className="px-2 pt-3 pb-2"
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduceMotion ? undefined : { opacity: 0, y: 6 }}
@@ -172,69 +172,101 @@ export function ProjectDialog({
                   : { duration: 0.28, delay: 0.08, ease: [0.22, 1, 0.36, 1] }
               }
             >
-              <div className="min-w-0">
+              <div className="flex items-start justify-between gap-3">
                 <h2
                   id={titleId}
-                  className="text-[15px] font-semibold tracking-[-0.02em] text-foreground"
+                  className="min-w-0 text-[15px] font-semibold tracking-[-0.02em] text-foreground"
                 >
                   {project.title}
                 </h2>
-                <p className="mt-1.5 text-sm leading-6 tracking-[-0.011em] text-foreground/85">
-                  {project.details ?? project.description}
-                </p>
+
+                <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
+                  <div className="hidden items-center gap-1.5 sm:flex">
+                    {project.github ? (
+                      <Tooltip label="GitHub" side="top">
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${project.title} on GitHub`}
+                          className="text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                        >
+                          <GitHubOutlineIcon className="h-4 w-4" />
+                        </a>
+                      </Tooltip>
+                    ) : null}
+                    {project.live ? (
+                      <Tooltip label="Live" side="top">
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${project.title} live site`}
+                          className="text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                        >
+                          <GlobeIcon className="h-4 w-4" />
+                        </a>
+                      </Tooltip>
+                    ) : null}
+                  </div>
+                  <button
+                    ref={closeRef}
+                    type="button"
+                    aria-label="Close"
+                    onClick={onClose}
+                    className="ml-1 inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      strokeWidth={1.5}
+                      stroke="currentColor"
+                      aria-hidden="true"
+                      className="h-4 w-4"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M6 18 18 6M6 6l12 12"
+                      />
+                    </svg>
+                  </button>
+                </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
-                {project.github ? (
-                  <Tooltip label="GitHub" side="top">
+              <p className="mt-1.5 text-sm leading-6 tracking-[-0.011em] text-foreground/85">
+                {project.details ?? project.description}
+              </p>
+
+              {project.github || project.live ? (
+                <div className="mt-2 flex items-center gap-3 sm:hidden">
+                  {project.github ? (
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${project.title} on GitHub`}
-                      className="text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                      className="inline-flex min-h-8 items-center gap-1.5 text-xs font-medium tracking-[-0.01em] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
                     >
-                      <GitHubOutlineIcon className="h-4 w-4" />
+                      <GitHubOutlineIcon className="h-3.5 w-3.5" />
+                      GitHub
                     </a>
-                  </Tooltip>
-                ) : null}
-                {project.live ? (
-                  <Tooltip label="Live" side="top">
+                  ) : null}
+                  {project.live ? (
                     <a
                       href={project.live}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${project.title} live site`}
-                      className="text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                      className="inline-flex min-h-8 items-center gap-1.5 text-xs font-medium tracking-[-0.01em] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
                     >
-                      <GlobeIcon className="h-4 w-4" />
+                      <GlobeIcon className="h-3.5 w-3.5" />
+                      View
                     </a>
-                  </Tooltip>
-                ) : null}
-                <button
-                  ref={closeRef}
-                  type="button"
-                  aria-label="Close"
-                  onClick={onClose}
-                  className="ml-1 inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={1.5}
-                    stroke="currentColor"
-                    aria-hidden="true"
-                    className="h-4 w-4"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M6 18 18 6M6 6l12 12"
-                    />
-                  </svg>
-                </button>
-              </div>
+                  ) : null}
+                </div>
+              ) : null}
             </motion.div>
           </motion.div>
         </motion.div>
