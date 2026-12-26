@@ -5,6 +5,7 @@ import {
   LinkedInIcon,
   TwitterIcon,
 } from "@/components/icons/brand-icons";
+import { Reveal } from "@/components/reveal";
 import { Tooltip } from "@/components/ui/tooltip";
 
 const quickLinks = [
@@ -41,6 +42,7 @@ const socialLinks = [
 export function Footer() {
   return (
     <footer className="mx-auto w-full max-w-2xl px-4 pt-4 pb-8">
+      <Reveal y={8}>
       <div className="border-t border-foreground/10 pt-4">
         <div className="flex items-start justify-between gap-8">
           <div className="min-w-0">
@@ -88,6 +90,7 @@ export function Footer() {
           © 2027 Avinoor Singh. All rights reserved.
         </p>
       </div>
+      </Reveal>
     </footer>
   );
 }

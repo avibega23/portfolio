@@ -11,7 +11,7 @@ export function Projects() {
 
   return (
     <section className="flex w-full flex-col">
-      <span className="pb-4 text-xs font-semibold tracking-tight text-muted">
+      <span className="block pb-4 text-xs font-semibold tracking-tight text-muted">
         PROJECTS
       </span>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -33,6 +33,7 @@ export function Projects() {
         >
           <Link
             href="/projects"
+            transitionTypes={["projects-expand"]}
             className="group inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium tracking-[-0.015em] text-muted transition-colors duration-200 hover:bg-secondary hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
           >
             View all

@@ -121,47 +121,75 @@ export function ProjectCard({ project }: { project: Project }) {
           </span>
         </motion.button>
 
-        <motion.div
-          layout
-          className="flex items-start justify-between gap-2 px-1.5 pt-2 pb-1.5"
-        >
-          <div className="min-w-0">
-            <h3 className="truncate text-[15px] font-semibold tracking-[-0.02em] text-foreground">
-              {project.title}
-            </h3>
-            <p className="mt-0.5 line-clamp-2 text-sm leading-5 text-muted">
-              {project.description}
-            </p>
+        <motion.div layout className="px-1.5 pt-2 pb-1.5">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <h3 className="truncate text-[15px] font-semibold tracking-[-0.02em] text-foreground">
+                {project.title}
+              </h3>
+              <p className="mt-0.5 line-clamp-2 text-sm leading-5 text-muted">
+                {project.description}
+              </p>
+            </div>
+
+            <div className="hidden shrink-0 items-center gap-1.5 pt-0.5 sm:flex">
+              {project.github ? (
+                <Tooltip label="GitHub" side="top">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${project.title} on GitHub`}
+                    className="text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                  >
+                    <GitHubOutlineIcon className="h-4 w-4" />
+                  </a>
+                </Tooltip>
+              ) : null}
+              {project.live ? (
+                <Tooltip label="Live" side="top">
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${project.title} live site`}
+                    className="text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                  >
+                    <GlobeIcon className="h-4 w-4" />
+                  </a>
+                </Tooltip>
+              ) : null}
+            </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
-            {project.github ? (
-              <Tooltip label="GitHub" side="top">
+          {project.github || project.live ? (
+            <div className="mt-2 flex items-center gap-3 sm:hidden">
+              {project.github ? (
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${project.title} on GitHub`}
-                  className="text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                  className="inline-flex min-h-8 items-center gap-1.5 text-xs font-medium tracking-[-0.01em] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
                 >
-                  <GitHubOutlineIcon className="h-4 w-4" />
+                  <GitHubOutlineIcon className="h-3.5 w-3.5" />
+                  GitHub
                 </a>
-              </Tooltip>
-            ) : null}
-            {project.live ? (
-              <Tooltip label="Live" side="top">
+              ) : null}
+              {project.live ? (
                 <a
                   href={project.live}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${project.title} live site`}
-                  className="text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                  className="inline-flex min-h-8 items-center gap-1.5 text-xs font-medium tracking-[-0.01em] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
                 >
-                  <GlobeIcon className="h-4 w-4" />
+                  <GlobeIcon className="h-3.5 w-3.5" />
+                  View
                 </a>
-              </Tooltip>
-            ) : null}
-          </div>
+              ) : null}
+            </div>
+          ) : null}
         </motion.div>
       </motion.article>
 
