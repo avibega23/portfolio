@@ -94,7 +94,7 @@ export function ExperienceCard({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((current) => !current)}
-        className="group flex w-full cursor-pointer items-center gap-3 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-foreground/40"
+        className="group flex w-full cursor-pointer items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-foreground/40"
       >
         <CompanyIcon company={company} logo={logo} />
 
@@ -140,7 +140,7 @@ export function ExperienceCard({
         inert={!open}
         className="overflow-hidden"
       >
-        <div className="pt-1 pb-4 pl-[3.25rem]">
+        <div className="pt-3 pb-4 pl-[3.25rem]">
           <motion.p
             initial={false}
             animate={{ y: open ? 0 : 6, opacity: open ? 1 : 0 }}

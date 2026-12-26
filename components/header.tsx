@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ResumeIcon } from "@/components/icons/brand-icons";
 import { HireMeButton } from "@/components/hire-me-button";
@@ -18,14 +19,7 @@ const buttonMotion = {
   transition: { duration: 0.2 },
 };
 
-function downloadResume() {
-  const link = document.createElement("a");
-  link.href = "/resume.pdf";
-  link.download = "resume.pdf";
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-}
+const MotionLink = motion.create(Link);
 
 function RoleRotator() {
   const reduceMotion = useReducedMotion();
@@ -118,9 +112,8 @@ const Header = ({ profiles }: { profiles: SocialProfiles | null }) => {
 
         <div className=" flex flex-wrap items-center gap-2">
           <Magnetic springOptions={{ bounce: 0 }} intensity={0.3}>
-            <motion.button
-              type="button"
-              onClick={downloadResume}
+            <MotionLink
+              href="/resume"
               whileHover={reduceMotion ? undefined : buttonMotion}
               className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-primary-black px-3 py-2 text-xs font-medium text-primary-white transition-colors dark:bg-primary-white dark:text-primary-black"
             >
@@ -128,7 +121,7 @@ const Header = ({ profiles }: { profiles: SocialProfiles | null }) => {
               <span className="inline-flex items-center leading-none">
                 Resume
               </span>
-            </motion.button>
+            </MotionLink>
           </Magnetic>
           <Magnetic springOptions={{ bounce: 0 }} intensity={0.3}>
             <HireMeButton />

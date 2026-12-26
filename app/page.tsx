@@ -3,6 +3,15 @@ import Container from "@/components/container";
 import Header from "@/components/header";
 import { getSocialProfiles } from "@/lib/social-profiles";
 import Experience, { ExperienceFallback } from "@/components/experience";
+import { Projects } from "@/components/projects";
+import {
+  GitHubContributions,
+  GitHubContributionsFallback,
+} from "@/components/github-contributions";
+import {
+  LeetCodeContributions,
+  LeetCodeContributionsFallback,
+} from "@/components/leetcode-contributions";
 
 async function HomeHeader() {
   const profiles = await getSocialProfiles();
@@ -17,6 +26,13 @@ export default function Home() {
       </Suspense>
       <Suspense fallback={<ExperienceFallback />}>
         <Experience />
+      </Suspense>
+      <Projects />
+      <Suspense fallback={<GitHubContributionsFallback />}>
+        <GitHubContributions />
+      </Suspense>
+      <Suspense fallback={<LeetCodeContributionsFallback />}>
+        <LeetCodeContributions />
       </Suspense>
     </Container>
   );

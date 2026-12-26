@@ -16,14 +16,14 @@ export function ExperienceFallback() {
     <section
       aria-busy="true"
       aria-label="Loading experience"
-      className="flex w-full flex-col pb-16"
+      className="flex w-full flex-col pb-12"
     >
-      <span className="pb-3 text-xs font-semibold tracking-[0.14em] text-muted">
+      <span className="pb-4 text-xs font-semibold tracking-tight text-muted">
         EXPERIENCE
       </span>
       <div className="flex flex-col gap-2.5">
         {experiences.map((experience) => (
-          <div key={experience.id} className="flex items-center gap-3 py-3">
+          <div key={experience.id} className="flex items-center gap-3">
             <CompanyIcon company={experience.company} logo={experience.logo} />
             <div className="min-w-0 flex-1">
               <p className="truncate text-[15px] font-semibold tracking-[-0.02em] text-foreground">
@@ -57,10 +57,10 @@ const Experience = async () => {
 
   return (
     <section className="flex w-full flex-col pb-12 pt-2">
-      <span className="pb-3 text-xs font-semibold tracking-[0.14em] text-muted">
+      <span className="pb-4 text-xs font-semibold tracking-tight text-muted">
         EXPERIENCE
       </span>
-      <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col gap-3">
         {experiences.map((experience) => (
           <ExperienceCard
             key={experience.id}
