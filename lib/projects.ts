@@ -28,6 +28,7 @@ export const projects: Project[] = [
     details:
       "I automated my room so the devices and everyday controls run from one setup instead of being handled separately. The project is the working system behind that room, from the automation itself to the way I interact with it.",
     video: "/project_assets/videos/automated_room.mp4",
+    image: "/project_assets/images/room-automate2.png",
     github: "https://github.com/avibega23/SmartRoom/blob/main/SmartRoom.ino",
   },
   {
@@ -38,6 +39,7 @@ export const projects: Project[] = [
     details:
       "Theory of Computation Engine is a from-scratch C++ implementation of the computational models studied in automata theory. It turns definitions such as a DFA into programs that can load a machine from JSON, validate it, simulate an input, and print a step-by-step execution trace. The toolkit covers finite automata, regular-language algorithms, context-free grammars, pushdown automata, and Turing machines, and it is built as a learning project that makes the theory executable.",
     github: "https://github.com/avibega23/TOC_Engine",
+    image: "/project_assets/images/toc.png",
   },
   {
     id: "adadp-simulator",
