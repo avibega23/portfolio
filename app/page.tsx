@@ -37,7 +37,9 @@ export default function Home() {
           <Experience />
         </Suspense>
       </Reveal>
-      <Projects />
+      <Reveal when="mount" y={10} delay={0.18}>
+        <Projects />
+      </Reveal>
       <Reveal y={10}>
         <Suspense fallback={<GitHubContributionsFallback />}>
           <GitHubContributions />
