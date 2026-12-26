@@ -40,11 +40,11 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="mx-auto w-full max-w-2xl px-4 pt-4 pb-12">
-      <div className="border-t border-foreground/10 pt-8">
+    <footer className="mx-auto w-full max-w-2xl px-4 pt-4 pb-8">
+      <div className="border-t border-foreground/10 pt-4">
         <div className="flex items-start justify-between gap-8">
           <div className="min-w-0">
-            <p className="text-xs font-semibold tracking-tight text-muted">
+            <p className="text-xs font-base tracking-tight text-muted">
               Quick links
             </p>
             <nav
@@ -64,7 +64,7 @@ export function Footer() {
           </div>
 
           <div className="shrink-0">
-            <p className="text-xs font-semibold tracking-tight text-muted">
+            <p className="text-xs font-base tracking-tight text-muted">
               Social links
             </p>
             <div className="mt-3 flex items-center gap-3">

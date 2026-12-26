@@ -12,7 +12,6 @@ import {
   LeetCodeContributions,
   LeetCodeContributionsFallback,
 } from "@/components/leetcode-contributions";
-import { Bookshelf } from "@/components/bookshelf";
 
 async function HomeHeader() {
   const profiles = await getSocialProfiles();
@@ -35,7 +34,6 @@ export default function Home() {
       <Suspense fallback={<LeetCodeContributionsFallback />}>
         <LeetCodeContributions />
       </Suspense>
-      <Bookshelf />
     </Container>
   );
 }
