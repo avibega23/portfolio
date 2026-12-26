@@ -28,6 +28,7 @@ export const projects: Project[] = [
     details:
       "I automated my room so the devices and everyday controls run from one setup instead of being handled separately. The project is the working system behind that room, from the automation itself to the way I interact with it.",
     video: "/project_assets/videos/automated_room.mp4",
+    github: "https://github.com/avibega23/SmartRoom/blob/main/SmartRoom.ino",
   },
   {
     id: "toc-engine",

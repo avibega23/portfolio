@@ -6,6 +6,7 @@ import {
   TwitterIcon,
 } from "@/components/icons/brand-icons";
 import { Reveal } from "@/components/reveal";
+import { VisitorCount } from "@/components/visitor-count";
 import { Tooltip } from "@/components/ui/tooltip";
 
 const quickLinks = [
@@ -86,9 +87,12 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <p className="mt-8 text-xs tracking-[-0.01em] text-muted">
-          © 2027 Avinoor Singh. All rights reserved.
-        </p>
+        <div className="mt-8 flex items-center justify-between gap-4">
+          <p className="min-w-0 text-xs tracking-[-0.01em] text-muted">
+            © 2027 Avinoor Singh. All rights reserved.
+          </p>
+          <VisitorCount />
+        </div>
       </div>
       </Reveal>
     </footer>
