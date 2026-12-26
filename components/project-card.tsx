@@ -99,7 +99,7 @@ export function ProjectCard({ project }: { project: Project }) {
                 src={project.image}
                 alt=""
                 fill
-                sizes="(max-width: 672px) 50vw, 320px"
+                sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 672px) 50vw, 320px"
                 draggable={false}
                 className="object-cover"
               />
