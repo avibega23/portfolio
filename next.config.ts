@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "assets.leetcode.com" },
       { protocol: "https", hostname: "unavatar.io" },
       { protocol: "https", hostname: "media.licdn.com" },
+      { protocol: "https", hostname: "**.cdninstagram.com" },
     ],
   },
   turbopack: {

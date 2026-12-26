@@ -137,6 +137,60 @@ function GitHubCard({ profile }: { profile: SocialProfile }) {
   );
 }
 
+function InstagramCard({ profile }: { profile: SocialProfile }) {
+  const posts = stat(profile, "Posts");
+  const followers = stat(profile, "Followers");
+  const following = stat(profile, "Following");
+
+  return (
+    <article className="w-full overflow-hidden rounded-2xl border border-[#dbdbdb] bg-white text-[#262626] dark:border-[#363636] dark:bg-black dark:text-[#f5f5f5]">
+      <div className="flex items-center gap-3 px-3 pt-3">
+        <span className="rounded-full bg-[linear-gradient(45deg,#f9ce34_0%,#ee2a7b_52%,#6228d7_100%)] p-[2px]">
+          <Avatar
+            profile={profile}
+            className="h-12 w-12 rounded-full bg-[#efefef] ring-2 ring-white dark:bg-[#262626] dark:ring-black"
+          />
+        </span>
+        <div className="min-w-0">
+          <p className="truncate text-[14px] font-semibold leading-none tracking-[-0.01em]">
+            {profile.handle.replace(/^@/, "")}
+          </p>
+          <p className="mt-1 truncate text-[12px] leading-none text-[#8e8e8e]">
+            {profile.name}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-3 border-y border-[#efefef] px-1 py-2.5 text-center dark:border-[#262626]">
+        {[
+          { label: "posts", value: posts },
+          { label: "followers", value: followers },
+          { label: "following", value: following },
+        ].map((item) => (
+          <p key={item.label} className="min-w-0 px-1">
+            <span className="block truncate text-[13px] font-semibold leading-none">
+              {item.value ?? "—"}
+            </span>
+            <span className="mt-1 block text-[11px] leading-none text-[#8e8e8e]">
+              {item.label}
+            </span>
+          </p>
+        ))}
+      </div>
+
+      {profile.bio ? (
+        <p className="line-clamp-2 px-3 py-2.5 text-[12px] leading-snug text-[#262626] dark:text-[#f5f5f5]">
+          {profile.bio}
+        </p>
+      ) : (
+        <p className="px-3 py-2.5 text-[12px] leading-none text-[#8e8e8e]">
+          Instagram
+        </p>
+      )}
+    </article>
+  );
+}
+
 function LeetCodeCard({ profile }: { profile: SocialProfile }) {
   const solved = Number((stat(profile, "Solved") ?? "0").replaceAll(",", ""));
   const easy = Number((stat(profile, "Easy") ?? "0").replaceAll(",", ""));
@@ -223,6 +277,7 @@ function LeetCodeCard({ profile }: { profile: SocialProfile }) {
 export function SocialPreviewCard({ profile }: { profile: SocialProfile }) {
   if (profile.id === "linkedin") return <LinkedInCard profile={profile} />;
   if (profile.id === "twitter") return <TwitterCard profile={profile} />;
+  if (profile.id === "instagram") return <InstagramCard profile={profile} />;
   if (profile.id === "github") return <GitHubCard profile={profile} />;
   return <LeetCodeCard profile={profile} />;
 }

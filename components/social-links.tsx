@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   GitHubIcon,
+  InstagramIcon,
   LeetCodeIcon,
   LinkedInIcon,
   TwitterIcon,
@@ -36,6 +37,12 @@ const socials = [
     label: "LeetCode",
     href: "https://leetcode.com/u/avibega",
     icon: LeetCodeIcon,
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/avibega23/",
+    icon: InstagramIcon,
   },
 ] as const;
 

@@ -1,6 +1,11 @@
 import { cacheLife } from "next/cache";
 
-export type SocialId = "twitter" | "linkedin" | "github" | "leetcode";
+export type SocialId =
+  | "twitter"
+  | "instagram"
+  | "linkedin"
+  | "github"
+  | "leetcode";
 
 export type SocialProfile = {
   id: SocialId;
@@ -131,6 +136,95 @@ async function getTwitterProfile(): Promise<SocialProfile> {
       following != null ? { label: "Following", value: formatCount(following) } : null,
     ].filter((stat) => stat !== null),
   };
+}
+
+function decodeHtml(value: string) {
+  return value
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&#(\d+);/g, (_, code: string) =>
+      String.fromCharCode(Number(code)),
+    )
+    .replace(/&#x([0-9a-f]+);/gi, (_, code: string) =>
+      String.fromCharCode(parseInt(code, 16)),
+    );
+}
+
+function readMeta(html: string, property: string) {
+  const match = html.match(
+    new RegExp(`property="${property}" content="([^"]+)"`),
+  );
+  return match?.[1] ? decodeHtml(match[1]) : null;
+}
+
+function decodeJsonString(value: string) {
+  try {
+    return JSON.parse(`"${value}"`) as string;
+  } catch {
+    return value.replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) =>
+      String.fromCharCode(parseInt(hex, 16)),
+    );
+  }
+}
+
+async function getInstagramProfile(): Promise<SocialProfile> {
+  const fallback: SocialProfile = {
+    id: "instagram",
+    network: "Instagram",
+    name: "Avi",
+    handle: "@avibega23",
+    href: "https://www.instagram.com/avibega23/",
+    avatar: "/avatar.jpg",
+    bio: null,
+    stats: [
+      { label: "Posts", value: "2" },
+      { label: "Followers", value: "12" },
+      { label: "Following", value: "1" },
+    ],
+  };
+
+  try {
+    const response = await fetch("https://www.instagram.com/avibega23/", {
+      redirect: "follow",
+      signal: AbortSignal.timeout(8000),
+      headers: {
+        "User-Agent": "Googlebot/2.1",
+        Accept: "text/html",
+      },
+    });
+
+    if (!response.ok) return fallback;
+
+    const html = await response.text();
+    const title = readMeta(html, "og:title");
+    const description = readMeta(html, "og:description");
+    const image = readMeta(html, "og:image");
+    const counts = description?.match(
+      /([\d,.]+)\s+Followers,\s+([\d,.]+)\s+Following,\s+([\d,.]+)\s+Posts/i,
+    );
+    const biography = html.match(/"biography":"((?:\\.|[^"\\])*)"/)?.[1];
+
+    return {
+      ...fallback,
+      name: title?.split(" (@")[0]?.trim() || fallback.name,
+      avatar: image || fallback.avatar,
+      bio: biography
+        ? decodeJsonString(biography).replace(/\s+/g, " ").trim() || null
+        : null,
+      stats: counts
+        ? [
+            { label: "Posts", value: counts[3] },
+            { label: "Followers", value: counts[1] },
+            { label: "Following", value: counts[2] },
+          ]
+        : fallback.stats,
+    };
+  } catch {
+    return fallback;
+  }
 }
 
 async function getLinkedInProfile(): Promise<SocialProfile> {
@@ -317,12 +411,13 @@ export async function getSocialProfiles(): Promise<SocialProfiles> {
   "use cache";
   cacheLife("hours");
 
-  const [twitter, linkedin, github, leetcode] = await Promise.all([
+  const [twitter, instagram, linkedin, github, leetcode] = await Promise.all([
     getTwitterProfile(),
+    getInstagramProfile(),
     getLinkedInProfile(),
     getGitHubProfile(),
     getLeetCodeProfile(),
   ]);
 
-  return { twitter, linkedin, github, leetcode };
+  return { twitter, instagram, linkedin, github, leetcode };
 }
