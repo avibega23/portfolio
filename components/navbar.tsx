@@ -28,18 +28,16 @@ const Navbar = () => {
 
   return (
     <nav
-      className="sticky top-0 z-40 mx-auto w-full max-w-2xl"
+      className={cn(
+        "sticky top-0 z-40 mx-auto w-full max-w-2xl transition-[backdrop-filter] duration-300 ease-out",
+        scrolled
+          ? "bg-background/55 backdrop-blur-[5px] backdrop-saturate-150"
+          : "bg-background",
+      )}
       style={{ viewTransitionName: "site-navbar" }}
     >
-      <Reveal when="mount" y={0}>
-        <div
-          className={cn(
-            "relative z-10 px-4 transition-[backdrop-filter] duration-300 ease-out",
-            scrolled
-              ? "bg-background/88 backdrop-blur-md"
-              : "bg-background",
-          )}
-        >
+      <Reveal when="mount" y={0} className="relative z-10">
+        <div className="relative z-10 px-4">
           <div className="flex h-16 w-full items-center justify-between">
             <nav className="flex items-center gap-4">
               {Object.entries(routes).map(([name, href]) => (
@@ -69,7 +67,7 @@ const Navbar = () => {
       <div
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-x-0 top-full z-0 h-6 bg-linear-to-b from-background/70 to-transparent backdrop-blur-sm transition-opacity duration-300 ease-out [mask-image:linear-gradient(to_bottom,black,transparent)]",
+          "pointer-events-none absolute inset-x-0 top-full z-0 h-5 bg-linear-to-b from-background/60 to-transparent backdrop-blur-sm transition-opacity duration-300 ease-out [mask-image:linear-gradient(to_bottom,black,transparent)]",
           scrolled ? "opacity-100" : "opacity-0",
         )}
       />
