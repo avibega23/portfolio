@@ -16,12 +16,12 @@ export function ExperienceFallback() {
     <section
       aria-busy="true"
       aria-label="Loading experience"
-      className="flex w-full flex-col pb-12"
+      className="flex w-full flex-col"
     >
       <span className="pb-4 text-xs font-semibold tracking-tight text-muted">
         EXPERIENCE
       </span>
-      <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col gap-3">
         {experiences.map((experience) => (
           <div key={experience.id} className="flex items-center gap-3">
             <CompanyIcon company={experience.company} logo={experience.logo} />
@@ -38,7 +38,7 @@ export function ExperienceFallback() {
                 <p className="text-xs font-medium tracking-[-0.01em] text-muted">
                   {formatExperiencePeriod(experience.start, experience.end)}
                 </p>
-                <span className="mt-1 ml-auto block h-2.5 w-8 rounded-full bg-secondary" />
+                <span className="mt-0.5 ml-auto block h-[11px] w-8 rounded-full bg-secondary" />
               </div>
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-full text-muted">
                 <ChevronIcon className="h-4 w-4" />
@@ -56,7 +56,7 @@ const Experience = async () => {
   const nowMonth = currentMonthKey(new Date());
 
   return (
-    <section className="flex w-full flex-col pb-12 pt-2">
+    <section className="flex w-full flex-col">
       <span className="pb-4 text-xs font-semibold tracking-tight text-muted">
         EXPERIENCE
       </span>

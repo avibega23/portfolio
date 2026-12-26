@@ -25,6 +25,9 @@
   --leetcode-2: #f6c56a;
   --leetcode-3: #f0a126;
   --leetcode-4: #d97706;
+  --shelf: #e3dfda;
+  --shelf-book: #c9c3bc;
+  --shelf-ink: #44403c;
   color-scheme: light;
 }
 
@@ -45,6 +48,9 @@
   --leetcode-2: #9a6414;
   --leetcode-3: #e09420;
   --leetcode-4: #ffb340;
+  --shelf: #161311;
+  --shelf-book: #2c2825;
+  --shelf-ink: #e7e5e4;
   color-scheme: dark;
 }
 
@@ -73,6 +79,9 @@
   --color-leetcode-2: var(--leetcode-2);
   --color-leetcode-3: var(--leetcode-3);
   --color-leetcode-4: var(--leetcode-4);
+  --color-shelf: var(--shelf);
+  --color-shelf-book: var(--shelf-book);
+  --color-shelf-ink: var(--shelf-ink);
   --font-sans: var(--font-schibsted);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }

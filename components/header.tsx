@@ -71,7 +71,7 @@ const Header = ({ profiles }: { profiles: SocialProfiles | null }) => {
   const reduceMotion = useReducedMotion();
 
   return (
-    <header className="w-full py-12">
+    <header className="w-full pt-12">
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="avatar-frame group relative h-16 w-16 shrink-0">

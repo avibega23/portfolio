@@ -8,7 +8,7 @@ import {
   dateFromUnixSeconds,
   formatUtcDate,
   shiftDate,
-  type ContributionDay,
+  type ContributionDay as ContributionDayData,
 } from "@/lib/contribution-weeks";
 import {
   LEETCODE_USERNAME,
@@ -36,9 +36,9 @@ export function LeetCodeContributionsFallback() {
     <section
       aria-busy="true"
       aria-label="Loading LeetCode submissions"
-      className="flex w-full flex-col pb-16"
+      className="flex w-full flex-col"
     >
-      <span className="pb-3 text-xs font-semibold tracking-tight text-muted">
+      <span className="pb-4 text-xs font-semibold tracking-tight text-muted">
         LEETCODE
       </span>
       <div className="h-[148px] animate-pulse rounded-xl bg-secondary" />
@@ -67,7 +67,7 @@ export async function LeetCodeContributions() {
     }
   }
 
-  const contributions: ContributionDay[] = [];
+  const contributions: ContributionDayData[] = [];
   let cursor = start;
   let total = 0;
 
@@ -82,8 +82,8 @@ export async function LeetCodeContributions() {
   let previousMonth = "";
 
   return (
-    <section className="flex w-full flex-col pb-16">
-      <span className="pb-3 text-xs font-semibold tracking-tight text-muted">
+    <section className="flex w-full flex-col">
+      <span className="pb-4 text-xs font-semibold tracking-tight text-muted">
         LEETCODE
       </span>
 

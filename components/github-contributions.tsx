@@ -23,9 +23,9 @@ export function GitHubContributionsFallback() {
     <section
       aria-busy="true"
       aria-label="Loading GitHub contributions"
-      className="flex w-full flex-col pb-16"
+      className="flex w-full flex-col"
     >
-      <span className="pb-3 text-xs font-semibold tracking-tight text-muted">
+      <span className="pb-4 text-xs font-semibold tracking-tight text-muted">
         CONTRIBUTIONS
       </span>
       <div className="h-[148px] animate-pulse rounded-xl bg-secondary" />
@@ -41,8 +41,8 @@ export async function GitHubContributions() {
   let previousMonth = "";
 
   return (
-    <section className="flex w-full flex-col pb-16">
-      <span className="pb-3 text-xs font-semibold tracking-tight text-muted">
+    <section className="flex w-full flex-col">
+      <span className="pb-4 text-xs font-semibold tracking-tight text-muted">
         CONTRIBUTIONS
       </span>
 

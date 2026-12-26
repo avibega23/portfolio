@@ -8,7 +8,7 @@ export function Projects() {
   const showViewAll = previewViewAll || projects.length > 4;
 
   return (
-    <section className="flex w-full flex-col pb-16">
+    <section className="flex w-full flex-col">
       <span className="pb-4 text-xs font-semibold tracking-tight text-muted">
         PROJECTS
       </span>
