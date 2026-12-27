@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import { Footer } from "@/components/footer";
+import { MotionScope } from "@/components/motion-scope";
 import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ThemeScript } from "@/components/theme/theme-script";
@@ -29,9 +30,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="bg-background font-sans text-foreground">
         <ThemeProvider>
-          <Navbar />
-          {children}
-          <Footer />
+          <MotionScope>
+            <Navbar />
+            {children}
+            <Footer />
+          </MotionScope>
         </ThemeProvider>
         <Analytics />
       </body>

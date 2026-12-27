@@ -28,6 +28,9 @@
   --shelf: #e3dfda;
   --shelf-book: #c9c3bc;
   --shelf-ink: #44403c;
+  --writing-rule: #e7e5e4;
+  --writing-empty: #e7e5e4;
+  --writing-written: #78716c;
   color-scheme: light;
 }
 
@@ -52,6 +55,9 @@
   --shelf: #161311;
   --shelf-book: #2c2825;
   --shelf-ink: #e7e5e4;
+  --writing-rule: #292524;
+  --writing-empty: #292524;
+  --writing-written: #a8a29e;
   color-scheme: dark;
 }
 
@@ -83,6 +89,9 @@
   --color-shelf: var(--shelf);
   --color-shelf-book: var(--shelf-book);
   --color-shelf-ink: var(--shelf-ink);
+  --color-writing-rule: var(--writing-rule);
+  --color-writing-empty: var(--writing-empty);
+  --color-writing-written: var(--writing-written);
   --font-sans: var(--font-schibsted);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
@@ -118,6 +127,32 @@ body {
 
 ::view-transition-new(site-navbar) {
   animation: none;
+}
+
+::view-transition-old(.page-fade-out) {
+  animation: 220ms ease both page-fade-out;
+}
+
+::view-transition-new(.page-fade-in) {
+  animation: 280ms ease both page-fade-in;
+}
+
+@keyframes page-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 ::view-transition-old(.projects-exit) {
@@ -168,6 +203,93 @@ body {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
+}
+
+.writing-search::-webkit-search-decoration,
+.writing-search::-webkit-search-cancel-button,
+.writing-search::-webkit-search-results-button,
+.writing-search::-webkit-search-results-decoration {
+  display: none;
+}
+
+.writing-body {
+  color: var(--foreground);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.writing-body > :first-child {
+  margin-top: 0;
+}
+
+.writing-body p,
+.writing-body ul,
+.writing-body ol,
+.writing-body blockquote,
+.writing-body pre {
+  margin: 0 0 1em;
+}
+
+.writing-body h2,
+.writing-body h3 {
+  margin: 1.6em 0 0.45em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.writing-body h2 {
+  font-size: 18px;
+}
+
+.writing-body h3 {
+  font-size: 16px;
+}
+
+.writing-body a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--writing-written);
+  text-underline-offset: 4px;
+}
+
+.writing-body a:hover {
+  text-decoration-color: var(--foreground);
+}
+
+.writing-body ul,
+.writing-body ol {
+  padding-left: 1.15em;
+}
+
+.writing-body li + li {
+  margin-top: 0.3em;
+}
+
+.writing-body blockquote {
+  border-left: 1px solid var(--writing-rule);
+  padding-left: 0.9em;
+  color: var(--muted);
+}
+
+.writing-body code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.writing-body pre {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--secondary);
+  padding: 0.9em 1em;
+}
+
+.writing-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.25em 0;
+  border-radius: 12px;
 }
 
 .hide-scrollbar {

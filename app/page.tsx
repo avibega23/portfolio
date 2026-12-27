@@ -4,6 +4,7 @@ import Header from "@/components/header";
 import { getSocialProfiles } from "@/lib/social-profiles";
 import Experience, { ExperienceFallback } from "@/components/experience";
 import { Projects } from "@/components/projects";
+import { Blogs, Journaling } from "@/components/writing-sections";
 import {
   GitHubContributions,
   GitHubContributionsFallback,
@@ -13,6 +14,7 @@ import {
   LeetCodeContributionsFallback,
 } from "@/components/leetcode-contributions";
 import { Reveal } from "@/components/reveal";
+import { routeRiseEnter, routeRiseExit } from "@/lib/route-transition";
 
 async function HomeHeader() {
   const profiles = await getSocialProfiles();
@@ -22,8 +24,8 @@ async function HomeHeader() {
 export default function Home() {
   return (
     <ViewTransition
-      enter={{ "projects-collapse": "projects-enter", default: "none" }}
-      exit={{ "projects-expand": "projects-exit", default: "none" }}
+      enter={routeRiseEnter}
+      exit={routeRiseExit}
       default="none"
     >
     <Container className="flex flex-col gap-16 pb-16">
@@ -39,6 +41,12 @@ export default function Home() {
       </Reveal>
       <Reveal when="mount" y={10} delay={0.18}>
         <Projects />
+      </Reveal>
+      <Reveal y={10}>
+        <Journaling />
+      </Reveal>
+      <Reveal y={10}>
+        <Blogs />
       </Reveal>
       <Reveal y={10}>
         <Suspense fallback={<GitHubContributionsFallback />}>

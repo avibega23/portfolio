@@ -9,6 +9,12 @@ import {
 import { Reveal } from "@/components/reveal";
 import { VisitorCount } from "@/components/visitor-count";
 import { Tooltip } from "@/components/ui/tooltip";
+import {
+  blogExpand,
+  homeCollapse,
+  journalExpand,
+  projectsExpand,
+} from "@/lib/route-transition";
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -64,6 +70,17 @@ export function Footer() {
                   <Link
                     key={link.href}
                     href={link.href}
+                    transitionTypes={
+                      link.href === "/projects"
+                        ? projectsExpand
+                        : link.href === "/blog"
+                          ? blogExpand
+                          : link.href === "/journal"
+                            ? journalExpand
+                            : link.href === "/"
+                              ? homeCollapse
+                              : undefined
+                    }
                     className="text-[13px] tracking-[-0.015em] text-muted transition-colors duration-200 hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
                   >
                     {link.label}

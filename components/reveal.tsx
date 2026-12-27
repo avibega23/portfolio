@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { shouldPlayEnter } from "@/components/motion-scope";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -21,8 +22,15 @@ export function Reveal({
   when?: "mount" | "view";
 }) {
   const reduceMotion = useReducedMotion();
-  const [settled, setSettled] = useState(false);
   const instant = Boolean(reduceMotion);
+  const [skipEnter] = useState(() => instant || !shouldPlayEnter());
+  const [visible, setVisible] = useState(skipEnter || when === "mount");
+  const [settled, setSettled] = useState(skipEnter);
+  const hidden = {
+    opacity: 0,
+    y,
+    filter: blur ? "blur(3px)" : "blur(0px)",
+  };
   const shown = {
     opacity: 1,
     y: 0,
@@ -32,19 +40,23 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={
+      initial={skipEnter ? false : hidden}
+      animate={visible ? shown : hidden}
+      transition={
         instant
-          ? false
-          : {
-              opacity: 0,
-              y,
-              filter: blur ? "blur(3px)" : "blur(0px)",
-            }
+          ? { duration: 0 }
+          : { duration: 0.46, delay: visible ? delay : 0, ease }
       }
-      animate={when === "mount" ? shown : undefined}
-      whileInView={when === "view" ? shown : undefined}
-      viewport={when === "view" ? { once: true, amount: 0.15 } : undefined}
-      transition={instant ? { duration: 0 } : { duration: 0.46, delay, ease }}
+      viewport={{ amount: 0.15 }}
+      onViewportEnter={() => {
+        setSettled(false);
+        setVisible(true);
+      }}
+      onViewportLeave={() => {
+        if (instant) return;
+        setSettled(false);
+        setVisible(false);
+      }}
       onAnimationComplete={() => setSettled(true)}
       style={settled ? { filter: "none", transform: "none" } : undefined}
     >

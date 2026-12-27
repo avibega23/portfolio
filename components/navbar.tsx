@@ -4,6 +4,12 @@ import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { ThemeSwitch } from "@/components/theme/theme-switch";
+import {
+  blogExpand,
+  homeCollapse,
+  journalExpand,
+  projectsExpand,
+} from "@/lib/route-transition";
 import { cn } from "@/lib/utils";
 
 const routes = {
@@ -46,10 +52,14 @@ const Navbar = () => {
                   href={href}
                   transitionTypes={
                     href === "/projects"
-                      ? ["projects-expand"]
-                      : href === "/"
-                        ? ["projects-collapse"]
-                        : undefined
+                      ? projectsExpand
+                      : href === "/blog"
+                        ? blogExpand
+                        : href === "/journal"
+                          ? journalExpand
+                          : href === "/"
+                            ? homeCollapse
+                            : undefined
                   }
                   className="text-sm font-semibold text-muted"
                 >
