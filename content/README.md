@@ -22,6 +22,7 @@ What happened, what I noticed, what I will carry into tomorrow.
 3. Keep `date` in quotes and identical to the filename.
 4. `image` is optional. Put the file in `public/writing/journal/` and point at it with `/writing/journal/...`.
 5. One file is one day. The journal page shows the current streak, the longest streak, and the written days across the year.
+6. Current streak counts consecutive days through today. If today is still empty, yesterday can keep the streak open. If yesterday is also empty, the current streak is 0. Max streak is the longest consecutive run.
 
 ## Blog, about once a week
 

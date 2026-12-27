@@ -1,14 +1,17 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { io } from "next/cache";
 import Container from "@/components/container";
-import { JournalYear } from "@/components/journal-year";
+import { JournalYear, JournalYearLive } from "@/components/journal-year";
 import { PageTransition } from "@/components/page-transition";
 import { Reveal } from "@/components/reveal";
 import { WritingArchive, WritingArchiveFallback } from "@/components/writing-archive";
 import {
   getJournalEntries,
+  journalToday,
   readWritingPage,
   readWritingQuery,
+  recentJournalEntry,
   toWritingListItems,
 } from "@/lib/writing";
 
@@ -22,15 +25,29 @@ async function JournalArchive({
   searchParams: Promise<{ q?: string | string[]; page?: string | string[] }>;
 }) {
   const params = await searchParams;
+  await io();
+  const entries = getJournalEntries();
+  const today = journalToday(new Date());
+  const recent = recentJournalEntry(entries, today);
 
   return (
     <WritingArchive
-      items={toWritingListItems(getJournalEntries())}
+      items={toWritingListItems(entries)}
       basePath="/journal"
       initialQuery={readWritingQuery(params.q)}
       initialPage={readWritingPage(params.page)}
       groupMonths
       searchLabel="Search journal"
+      recent={
+        recent
+          ? {
+              slug: recent.entry.slug,
+              title: recent.entry.title,
+              date: recent.entry.date,
+              when: recent.when,
+            }
+          : null
+      }
     />
   );
 }
@@ -51,7 +68,9 @@ export default function JournalPage({
               Journal
             </h1>
             <div className="mt-6">
-              <JournalYear entries={entries} />
+              <Suspense fallback={<JournalYear entries={entries} />}>
+                <JournalYearLive entries={entries} />
+              </Suspense>
             </div>
           </Reveal>
           <div className="mt-10">

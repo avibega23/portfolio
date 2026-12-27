@@ -28,6 +28,7 @@ export function WritingArchive({
   initialPage,
   groupMonths = false,
   searchLabel,
+  recent = null,
 }: {
   items: WritingListItem[];
   basePath: "/blog" | "/journal";
@@ -35,6 +36,12 @@ export function WritingArchive({
   initialPage: number;
   groupMonths?: boolean;
   searchLabel: string;
+  recent?: {
+    slug: string;
+    title: string;
+    date: string;
+    when: "Today" | "Yesterday";
+  } | null;
 }) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
@@ -155,6 +162,15 @@ export function WritingArchive({
           transition={reduceMotion ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         />
       </div>
+
+      {recent ? (
+        <section className="mt-6">
+          <h2 className="pb-1 text-xs font-semibold tracking-tight text-muted">
+            {recent.when}
+          </h2>
+          <WritingList entries={[recent]} basePath={basePath} />
+        </section>
+      ) : null}
 
       <AnimatePresence initial={false}>
         {searching ? (

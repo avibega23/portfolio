@@ -88,9 +88,34 @@ function shiftDate(date: string, delta: 1 | -1) {
   return formatDate(year - 1, 12, 31);
 }
 
-export function journalStreaks(entries: Pick<WritingEntry, "date">[]) {
-  const dates = [...new Set(entries.map((entry) => entry.date))].sort();
-  if (dates.length === 0) return { currentStreak: 0, maxStreak: 0 };
+export function recentJournalEntry(entries: WritingEntry[], today: string) {
+  const todayEntry = entries.find((entry) => entry.date === today);
+  if (todayEntry) return { entry: todayEntry, when: "Today" as const };
+
+  const yesterday = shiftDate(today, -1);
+  const yesterdayEntry = entries.find((entry) => entry.date === yesterday);
+  if (yesterdayEntry) return { entry: yesterdayEntry, when: "Yesterday" as const };
+
+  return null;
+}
+
+export function journalToday(now: Date) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+export function journalStreaks(entries: Pick<WritingEntry, "date">[], today: string) {
+  const written = new Set(entries.map((entry) => entry.date));
+  const dates = [...written].sort();
+  const currentDates = new Set<string>();
+
+  if (dates.length === 0) {
+    return { currentStreak: 0, maxStreak: 0, currentDates };
+  }
 
   let maxStreak = 1;
   let run = 1;
@@ -103,13 +128,15 @@ export function journalStreaks(entries: Pick<WritingEntry, "date">[]) {
     }
   }
 
-  let currentStreak = 1;
-  for (let index = dates.length - 1; index > 0; index -= 1) {
-    if (dates[index - 1] === shiftDate(dates[index], -1)) currentStreak += 1;
-    else break;
+  const yesterday = shiftDate(today, -1);
+  let cursor = written.has(today) ? today : written.has(yesterday) ? yesterday : null;
+
+  while (cursor && written.has(cursor) && cursor <= today) {
+    currentDates.add(cursor);
+    cursor = shiftDate(cursor, -1);
   }
 
-  return { currentStreak, maxStreak };
+  return { currentStreak: currentDates.size, maxStreak, currentDates };
 }
 
 function normalizeDate(value: unknown, file: string) {
@@ -232,12 +259,16 @@ export function datesInYear(year: number) {
   return dates;
 }
 
-export function journalYear(entries: WritingEntry[]) {
-  const year = entries[0] ? parseDateParts(entries[0].date).year : 2026;
+export function journalYear(entries: WritingEntry[], today?: string) {
+  const year = today
+    ? parseDateParts(today).year
+    : entries[0]
+      ? parseDateParts(entries[0].date).year
+      : 2026;
   const written = new Set(
     entries.filter((entry) => entry.date.startsWith(`${year}-`)).map((entry) => entry.date),
   );
-  const streaks = journalStreaks(entries);
+  const streaks = today ? journalStreaks(entries, today) : null;
 
   return {
     year,
@@ -245,8 +276,9 @@ export function journalYear(entries: WritingEntry[]) {
     writtenCount: written.size,
     dayCount: daysInYear(year),
     dates: datesInYear(year),
-    currentStreak: streaks.currentStreak,
-    maxStreak: streaks.maxStreak,
+    currentStreak: streaks?.currentStreak ?? null,
+    maxStreak: streaks?.maxStreak ?? null,
+    currentDates: streaks?.currentDates ?? new Set<string>(),
   };
 }
 
