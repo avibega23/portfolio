@@ -28,22 +28,28 @@ function WritingSection({
 }
 
 export function Journaling() {
+  const entries = getJournalEntries();
+  if (entries.length === 0) return null;
+
   return (
     <WritingSection
       label="JOURNALING"
       href="/journal"
-      entries={getJournalEntries()}
+      entries={entries}
       basePath="/journal"
     />
   );
 }
 
 export function Blogs() {
+  const entries = getBlogPosts();
+  if (entries.length === 0) return null;
+
   return (
     <WritingSection
       label="BLOGS"
       href="/blog"
-      entries={getBlogPosts()}
+      entries={entries}
       basePath="/blog"
     />
   );

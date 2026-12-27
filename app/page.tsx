@@ -5,6 +5,7 @@ import { getSocialProfiles } from "@/lib/social-profiles";
 import Experience, { ExperienceFallback } from "@/components/experience";
 import { Projects } from "@/components/projects";
 import { Blogs, Journaling } from "@/components/writing-sections";
+import { getBlogPosts, getJournalEntries } from "@/lib/writing";
 import {
   GitHubContributions,
   GitHubContributionsFallback,
@@ -42,12 +43,16 @@ export default function Home() {
       <Reveal when="mount" y={10} delay={0.18}>
         <Projects />
       </Reveal>
-      <Reveal y={10}>
-        <Journaling />
-      </Reveal>
-      <Reveal y={10}>
-        <Blogs />
-      </Reveal>
+      {getJournalEntries().length > 0 ? (
+        <Reveal y={10}>
+          <Journaling />
+        </Reveal>
+      ) : null}
+      {getBlogPosts().length > 0 ? (
+        <Reveal y={10}>
+          <Blogs />
+        </Reveal>
+      ) : null}
       <Reveal y={10}>
         <Suspense fallback={<GitHubContributionsFallback />}>
           <GitHubContributions />

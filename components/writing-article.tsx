@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BackLink } from "@/components/back-link";
 import {
   collapseTransition,
   expandTransition,
@@ -14,13 +15,11 @@ import {
 export function WritingArticle({
   entry,
   backHref,
-  backLabel,
   newer,
   older,
 }: {
   entry: WritingEntry;
   backHref: "/blog" | "/journal";
-  backLabel: string;
   newer: WritingNeighbor | null;
   older: WritingNeighbor | null;
 }) {
@@ -30,34 +29,32 @@ export function WritingArticle({
       : formatWritingDateLong(entry.date);
   const previousLabel = entry.kind === "blog" ? "Previous blog" : "Previous journal";
   const nextLabel = entry.kind === "blog" ? "Next blog" : "Next journal";
+  const backText = entry.kind === "blog" ? "Back to blog" : "Back to journal";
 
   return (
     <article className="pt-4">
-      <Link
+      <BackLink
         href={backHref}
+        label={backText}
+        text={backText}
         transitionTypes={collapseTransition(backHref)}
-        className="text-[13px] tracking-[-0.015em] text-muted transition-colors duration-200 hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
-      >
-        {backLabel}
-      </Link>
+      />
 
-      <p className="mt-10 text-[13px] tracking-[-0.01em] text-muted">{meta}</p>
+      <p className="mt-8 text-[13px] tracking-[-0.01em] text-muted">{meta}</p>
       <h1 className="mt-2 text-2xl font-bold tracking-[-0.03em] text-foreground sm:text-[32px]">
         {entry.title}
       </h1>
 
-      {entry.image ? (
-        <div className="relative mt-7 aspect-[16/10] overflow-hidden rounded-xl bg-secondary">
-          <Image
-            src={entry.image}
-            alt=""
-            fill
-            sizes="(max-width: 672px) calc(100vw - 2rem), 640px"
-            className="object-cover"
-            priority
-          />
-        </div>
-      ) : null}
+      <div className="relative mt-7 aspect-[16/10] overflow-hidden rounded-xl bg-secondary">
+        <Image
+          src={entry.image}
+          alt={entry.title}
+          fill
+          sizes="(max-width: 672px) calc(100vw - 2rem), 640px"
+          className="object-cover"
+          priority
+        />
+      </div>
 
       <div
         className="writing-body mt-8"

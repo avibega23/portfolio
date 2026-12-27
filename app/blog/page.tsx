@@ -9,11 +9,19 @@ import {
   readWritingPage,
   readWritingQuery,
   toWritingListItems,
+  writingShareMetadata,
 } from "@/lib/writing";
 
-export const metadata: Metadata = {
-  title: "Blog · Avinoor Singh",
-};
+export function generateMetadata(): Metadata {
+  const latest = getBlogPosts()[0];
+
+  return writingShareMetadata({
+    title: "Blog · Avinoor Singh",
+    description: "Notes on the work, written about once a week.",
+    image: latest?.image,
+    alt: latest?.title ?? "Blog",
+  });
+}
 
 async function BlogArchive({
   searchParams,

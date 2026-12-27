@@ -8,10 +8,16 @@ import {
   getBlogPost,
   getBlogPosts,
   getWritingNeighbors,
+  writingShareMetadata,
 } from "@/lib/writing";
 
+const emptyBlogSlug = "__placeholder__";
+
 export function generateStaticParams() {
-  return getBlogPosts().map((post) => ({ slug: post.slug }));
+  const posts = getBlogPosts();
+  if (posts.length === 0) return [{ slug: emptyBlogSlug }];
+
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({
@@ -20,13 +26,17 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === emptyBlogSlug) return { title: "Blog · Avinoor Singh" };
+
   const post = getBlogPost(slug);
   if (!post) return { title: "Blog · Avinoor Singh" };
 
-  return {
+  return writingShareMetadata({
     title: `${post.title} · Avinoor Singh`,
     description: post.description ?? post.title,
-  };
+    image: post.image,
+    alt: post.title,
+  });
 }
 
 export default async function BlogPostPage({
@@ -35,6 +45,8 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === emptyBlogSlug) notFound();
+
   const post = getBlogPost(slug);
   if (!post) notFound();
 
@@ -47,7 +59,6 @@ export default async function BlogPostPage({
           <WritingArticle
             entry={post}
             backHref="/blog"
-            backLabel="Blog"
             newer={newer}
             older={older}
           />

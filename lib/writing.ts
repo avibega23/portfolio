@@ -12,7 +12,7 @@ export type WritingEntry = {
   title: string;
   date: string;
   description?: string;
-  image?: string;
+  image: string;
   html: string;
 };
 
@@ -175,9 +175,19 @@ function readCollection(kind: WritingKind): WritingEntry[] {
       const parsed = matter(raw);
       const title = optionalString(parsed.data.title);
       const date = normalizeDate(parsed.data.date, file);
+      const image = optionalString(parsed.data.image);
 
       if (!title) {
         throw new Error(`${file} needs a title.`);
+      }
+
+      if (!image) {
+        throw new Error(`${file} needs an image. That image is the page title image and the link preview.`);
+      }
+
+      const imageFile = path.join(process.cwd(), "public", image.replace(/^\//, ""));
+      if (!image.startsWith("/") || !fs.existsSync(imageFile)) {
+        throw new Error(`${file} image must point at a file in public, such as /writing/${kind}/${slug}.webp.`);
       }
 
       if (kind === "blog" && !blogSlugPattern.test(slug)) {
@@ -194,7 +204,7 @@ function readCollection(kind: WritingKind): WritingEntry[] {
         title,
         date,
         description: optionalString(parsed.data.description),
-        image: optionalString(parsed.data.image),
+        image,
         html: renderMarkdown(parsed.content.trim()),
       } satisfies WritingEntry;
     });
@@ -279,6 +289,37 @@ export function journalYear(entries: WritingEntry[], today?: string) {
     currentStreak: streaks?.currentStreak ?? null,
     maxStreak: streaks?.maxStreak ?? null,
     currentDates: streaks?.currentDates ?? new Set<string>(),
+  };
+}
+
+export function writingShareMetadata({
+  title,
+  description,
+  image,
+  alt,
+}: {
+  title: string;
+  description: string;
+  image?: string;
+  alt: string;
+}) {
+  const images = image ? [{ url: image, alt }] : undefined;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "article" as const,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description,
+      images: image ? [image] : undefined,
+    },
   };
 }
 

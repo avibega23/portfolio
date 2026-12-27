@@ -1,10 +1,28 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { shouldPlayEnter } from "@/components/motion-scope";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { motion } from "motion/react";
+import {
+  getReducedMotion,
+  getReducedMotionServer,
+  shouldPlayEnter,
+  subscribePlayEnter,
+  subscribeReducedMotion,
+} from "@/components/motion-scope";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+
+function usePlayEnter() {
+  return useSyncExternalStore(subscribePlayEnter, shouldPlayEnter, () => true);
+}
+
+function usePrefersReducedMotion() {
+  return useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotion,
+    getReducedMotionServer,
+  );
+}
 
 export function Reveal({
   children,
@@ -21,9 +39,10 @@ export function Reveal({
   blur?: boolean;
   when?: "mount" | "view";
 }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
+  const playEnter = usePlayEnter();
   const instant = Boolean(reduceMotion);
-  const [skipEnter] = useState(() => instant || !shouldPlayEnter());
+  const [skipEnter] = useState(() => instant || !playEnter);
   const [visible, setVisible] = useState(skipEnter || when === "mount");
   const [settled, setSettled] = useState(skipEnter);
   const hidden = {

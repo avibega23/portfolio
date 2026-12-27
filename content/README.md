@@ -2,7 +2,7 @@
 
 Blogs and journal entries are Markdown files in this folder. Add a file, and the site picks it up.
 
-The files already here are samples. Delete them when you start writing your own.
+The landing page shows Journaling and Blogs only after at least one entry exists. The /blog and /journal pages stay available either way.
 
 ## Journal, once a day
 
@@ -20,7 +20,7 @@ What happened, what I noticed, what I will carry into tomorrow.
 ```
 
 3. Keep `date` in quotes and identical to the filename.
-4. `image` is optional. Put the file in `public/writing/journal/` and point at it with `/writing/journal/...`.
+4. `image` is required. Put the file in `public/writing/journal/` and point at it with `/writing/journal/...`. The page shows that image under the title, and the same image is the preview when the link is shared.
 5. One file is one day. The journal page shows the current streak, the longest streak, and the written days across the year.
 6. Current streak counts consecutive days through today. If today is still empty, yesterday can keep the streak open. If yesterday is also empty, the current streak is 0. Max streak is the longest consecutive run.
 
@@ -40,7 +40,7 @@ image: /writing/blog/quiet-interfaces.webp
 The post starts here.
 ```
 
-3. `description` and `image` are optional. Blog images live in `public/writing/blog/`.
+3. `description` is optional. `image` is required. Blog images live in `public/writing/blog/`. The page shows that image under the title, and the same image is the preview when the link is shared.
 
 ## While writing
 

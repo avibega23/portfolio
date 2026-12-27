@@ -8,10 +8,16 @@ import {
   getJournalEntries,
   getJournalEntry,
   getWritingNeighbors,
+  writingShareMetadata,
 } from "@/lib/writing";
 
+const emptyJournalDate = "__placeholder__";
+
 export function generateStaticParams() {
-  return getJournalEntries().map((entry) => ({ date: entry.slug }));
+  const entries = getJournalEntries();
+  if (entries.length === 0) return [{ date: emptyJournalDate }];
+
+  return entries.map((entry) => ({ date: entry.slug }));
 }
 
 export async function generateMetadata({
@@ -20,13 +26,17 @@ export async function generateMetadata({
   params: Promise<{ date: string }>;
 }): Promise<Metadata> {
   const { date } = await params;
+  if (date === emptyJournalDate) return { title: "Journal · Avinoor Singh" };
+
   const entry = getJournalEntry(date);
   if (!entry) return { title: "Journal · Avinoor Singh" };
 
-  return {
+  return writingShareMetadata({
     title: `${entry.title} · Avinoor Singh`,
     description: entry.description ?? entry.title,
-  };
+    image: entry.image,
+    alt: entry.title,
+  });
 }
 
 export default async function JournalEntryPage({
@@ -35,6 +45,8 @@ export default async function JournalEntryPage({
   params: Promise<{ date: string }>;
 }) {
   const { date } = await params;
+  if (date === emptyJournalDate) notFound();
+
   const entry = getJournalEntry(date);
   if (!entry) notFound();
 
@@ -47,7 +59,6 @@ export default async function JournalEntryPage({
           <WritingArticle
             entry={entry}
             backHref="/journal"
-            backLabel="Journal"
             newer={newer}
             older={older}
           />

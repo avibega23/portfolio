@@ -13,11 +13,19 @@ import {
   readWritingQuery,
   recentJournalEntry,
   toWritingListItems,
+  writingShareMetadata,
 } from "@/lib/writing";
 
-export const metadata: Metadata = {
-  title: "Journal · Avinoor Singh",
-};
+export function generateMetadata(): Metadata {
+  const latest = getJournalEntries()[0];
+
+  return writingShareMetadata({
+    title: "Journal · Avinoor Singh",
+    description: "A daily record of the year.",
+    image: latest?.image,
+    alt: latest?.title ?? "Journal",
+  });
+}
 
 async function JournalArchive({
   searchParams,
