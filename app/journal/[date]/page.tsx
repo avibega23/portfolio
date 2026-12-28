@@ -31,7 +31,6 @@ export async function generateMetadata({
       title: "Journal · Avinoor Singh",
       description: "A daily record of the year.",
       path: "/journal",
-      alt: "Journal",
     });
   }
 
@@ -41,7 +40,6 @@ export async function generateMetadata({
       title: "Journal · Avinoor Singh",
       description: "A daily record of the year.",
       path: "/journal",
-      alt: "Journal",
     });
   }
 
@@ -49,8 +47,8 @@ export async function generateMetadata({
     title: `${entry.title} · Avinoor Singh`,
     description: entry.description ?? entry.title,
     path: `/journal/${entry.slug}`,
-    image: entry.image,
-    alt: entry.title,
+    entry,
+    type: "article",
   });
 }
 

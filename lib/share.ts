@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 
 export const siteName = "Avinoor Singh";
 export const siteDescription = "I am an Engineer";
-export const shareImagePath = "/og.jpg";
+export const shareImagePath = "/og/og.jpg";
 export const shareImageAlt = "Avinoor Singh portfolio";
+export const shareImageWidth = 1200;
+export const shareImageHeight = 630;
+export const shareImageType = "image/jpeg";
+export const twitterHandle = "@avibega23";
 
 export function siteOrigin() {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -17,6 +21,10 @@ export function siteOrigin() {
   return "http://localhost:3000";
 }
 
+export function absoluteUrl(path: string) {
+  return new URL(path, `${siteOrigin()}/`).toString();
+}
+
 export function shareMetadata({
   title,
   description,
@@ -24,6 +32,7 @@ export function shareMetadata({
   image,
   alt = shareImageAlt,
   type = "website",
+  publishedTime,
 }: {
   title: string;
   description: string;
@@ -31,35 +40,57 @@ export function shareMetadata({
   image?: string;
   alt?: string;
   type?: "website" | "article";
+  publishedTime?: string;
 }): Metadata {
-  const imageUrl = image ?? shareImagePath;
-  const imageMeta = image
-    ? { url: imageUrl, alt }
-    : {
-        url: shareImagePath,
-        width: 1200,
-        height: 630,
-        alt: shareImageAlt,
-        type: "image/jpeg",
-      };
+  const pageUrl = path === "/" ? siteOrigin() : absoluteUrl(path);
+  const imageUrl = absoluteUrl(image ?? shareImagePath);
+  const imageMeta = {
+    url: imageUrl,
+    ...(imageUrl.startsWith("https://") ? { secureUrl: imageUrl } : {}),
+    width: shareImageWidth,
+    height: shareImageHeight,
+    alt: image ? alt : shareImageAlt,
+    type: shareImageType,
+  };
+
+  const openGraph = {
+    title,
+    description,
+    url: pageUrl,
+    siteName,
+    locale: "en_US",
+    images: [imageMeta],
+  };
 
   return {
     title,
     description,
-    openGraph: {
-      title,
-      description,
-      url: path,
-      type,
-      siteName,
-      locale: "en_US",
-      images: [imageMeta],
-    },
+    applicationName: siteName,
+    authors: [{ name: siteName, url: absoluteUrl("/") }],
+    creator: siteName,
+    publisher: siteName,
+    alternates: { canonical: pageUrl },
+    robots: { "max-image-preview": "large" },
+    openGraph:
+      type === "article"
+        ? {
+            ...openGraph,
+            type: "article",
+            authors: [siteName],
+            ...(publishedTime ? { publishedTime } : {}),
+          }
+        : { ...openGraph, type: "website" },
     twitter: {
       card: "summary_large_image",
+      site: twitterHandle,
+      creator: twitterHandle,
       title,
       description,
-      images: [imageUrl],
+      images: [imageMeta],
+    },
+    other: {
+      "twitter:url": pageUrl,
+      "twitter:domain": new URL(pageUrl).host,
     },
   };
 }

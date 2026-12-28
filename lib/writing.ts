@@ -293,26 +293,32 @@ export function journalYear(entries: WritingEntry[], today?: string) {
   };
 }
 
+export function writingShareImagePath(entry: Pick<WritingEntry, "kind" | "slug">) {
+  return `/og/${entry.kind}/${entry.slug}.jpg`;
+}
+
 export function writingShareMetadata({
   title,
   description,
   path,
-  image,
-  alt,
+  entry,
+  type = "website",
 }: {
   title: string;
   description: string;
   path: string;
-  image?: string;
-  alt: string;
+  entry?: WritingEntry;
+  type?: "website" | "article";
 }) {
   return shareMetadata({
     title,
     description,
     path,
-    image,
-    alt,
-    type: "article",
+    image: entry ? writingShareImagePath(entry) : undefined,
+    alt: entry?.title,
+    type,
+    publishedTime:
+      type === "article" && entry ? `${entry.date}T00:00:00+05:30` : undefined,
   });
 }
 

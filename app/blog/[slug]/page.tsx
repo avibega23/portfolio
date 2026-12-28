@@ -31,7 +31,6 @@ export async function generateMetadata({
       title: "Blog · Avinoor Singh",
       description: "Notes on the work, written about once a week.",
       path: "/blog",
-      alt: "Blog",
     });
   }
 
@@ -41,7 +40,6 @@ export async function generateMetadata({
       title: "Blog · Avinoor Singh",
       description: "Notes on the work, written about once a week.",
       path: "/blog",
-      alt: "Blog",
     });
   }
 
@@ -49,8 +47,8 @@ export async function generateMetadata({
     title: `${post.title} · Avinoor Singh`,
     description: post.description ?? post.title,
     path: `/blog/${post.slug}`,
-    image: post.image,
-    alt: post.title,
+    entry: post,
+    type: "article",
   });
 }
 

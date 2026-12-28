@@ -23,8 +23,7 @@ export function generateMetadata(): Metadata {
     title: "Journal · Avinoor Singh",
     description: "A daily record of the year.",
     path: "/journal",
-    image: latest?.image,
-    alt: latest?.title ?? "Journal",
+    entry: latest,
   });
 }
 

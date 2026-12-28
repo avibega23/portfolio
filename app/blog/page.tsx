@@ -19,8 +19,7 @@ export function generateMetadata(): Metadata {
     title: "Blog · Avinoor Singh",
     description: "Notes on the work, written about once a week.",
     path: "/blog",
-    image: latest?.image,
-    alt: latest?.title ?? "Blog",
+    entry: latest,
   });
 }
 
