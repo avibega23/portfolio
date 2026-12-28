@@ -8,7 +8,7 @@ import {
   shouldPlayEnter,
   subscribePlayEnter,
   subscribeReducedMotion,
-} from "@/components/motion-scope";
+} from "@/components/common/motion-scope";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 

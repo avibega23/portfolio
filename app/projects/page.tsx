@@ -1,17 +1,12 @@
 import { ViewTransition } from "react";
 import type { Metadata } from "next";
-import Container from "@/components/container";
-import { ProjectCard } from "@/components/project-card";
-import { Reveal } from "@/components/reveal";
-import { projects } from "@/lib/projects";
+import Container from "@/components/common/container";
+import { Reveal } from "@/components/common/reveal";
+import { ProjectList } from "@/components/projects/project-list";
+import { generateMetadata as getMetadata } from "@/config/Meta";
 import { routeRiseEnter, routeRiseExit } from "@/lib/route-transition";
-import { shareMetadata, siteDescription } from "@/lib/share";
 
-export const metadata: Metadata = shareMetadata({
-  title: "Projects · Avinoor Singh",
-  description: siteDescription,
-  path: "/projects",
-});
+export const metadata: Metadata = getMetadata("/projects");
 
 export default function ProjectsPage() {
   return (
@@ -26,12 +21,7 @@ export default function ProjectsPage() {
             <h1 className="text-2xl font-bold tracking-[-0.03em] text-foreground sm:text-[32px]">
               Projects
             </h1>
-
-            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {projects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </div>
+            <ProjectList />
           </div>
         </Reveal>
       </Container>

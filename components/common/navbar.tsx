@@ -2,8 +2,9 @@
 
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
-import { Reveal } from "@/components/reveal";
-import { ThemeSwitch } from "@/components/theme/theme-switch";
+import { Reveal } from "@/components/common/reveal";
+import { ThemeSwitch } from "@/components/common/theme/theme-switch";
+import { navbarConfig } from "@/config/Navbar";
 import {
   blogExpand,
   homeCollapse,
@@ -11,14 +12,6 @@ import {
   projectsExpand,
 } from "@/lib/route-transition";
 import { cn } from "@/lib/utils";
-
-const routes = {
-  home: "/",
-  projects: "/projects",
-  blog: "/blog",
-  journal: "/journal",
-  resume: "/resume",
-};
 
 function subscribe(onStoreChange: () => void) {
   window.addEventListener("scroll", onStoreChange, { passive: true });
@@ -46,7 +39,7 @@ const Navbar = () => {
         <div className="relative z-10 px-4">
           <div className="flex h-16 w-full items-center justify-between">
             <nav className="flex items-center gap-4">
-              {Object.entries(routes).map(([name, href]) => (
+              {navbarConfig.navItems.map(({ label, href }) => (
                 <Link
                   key={href}
                   href={href}
@@ -64,7 +57,7 @@ const Navbar = () => {
                   }
                   className="text-sm font-semibold text-muted"
                 >
-                  {name[0].toUpperCase() + name.slice(1)}
+                  {label}
                 </Link>
               ))}
             </nav>

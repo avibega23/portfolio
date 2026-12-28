@@ -66,6 +66,11 @@
   color: var(--selection-fg);
 }
 
+/* Keep mouse-clicked controls from retaining a focus ring after window refocus. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

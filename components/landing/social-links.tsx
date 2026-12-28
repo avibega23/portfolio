@@ -9,7 +9,7 @@ import {
   LinkedInIcon,
   TwitterIcon,
 } from "@/components/icons/brand-icons";
-import { SocialPreviewCard } from "@/components/social-preview-card";
+import { SocialPreviewCard } from "@/components/landing/social-preview-card";
 import { Tooltip } from "@/components/ui/tooltip";
 import type { SocialId, SocialProfiles } from "@/lib/social-profiles";
 

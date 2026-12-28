@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { MoonIcon } from "@/components/icons/moon-icon";
 import { SunIcon } from "@/components/icons/sun-icon";
-import { useTheme } from "@/components/theme/theme-provider";
+import { useTheme } from "@/components/common/theme/theme-provider";
 import { Tooltip } from "@/components/ui/tooltip";
 
 function subscribe() {

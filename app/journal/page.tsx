@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { io } from "next/cache";
-import Container from "@/components/container";
-import { JournalYear, JournalYearLive } from "@/components/journal-year";
-import { PageTransition } from "@/components/page-transition";
-import { Reveal } from "@/components/reveal";
-import { WritingArchive, WritingArchiveFallback } from "@/components/writing-archive";
+import Container from "@/components/common/container";
+import { JournalYear, JournalYearLive } from "@/components/writing/journal-year";
+import { PageTransition } from "@/components/common/page-transition";
+import { Reveal } from "@/components/common/reveal";
+import { WritingArchive, WritingArchiveFallback } from "@/components/writing/writing-archive";
+import { writingPageMetadata } from "@/config/Meta";
 import {
   getJournalEntries,
   journalToday,
@@ -13,18 +14,10 @@ import {
   readWritingQuery,
   recentJournalEntry,
   toWritingListItems,
-  writingShareMetadata,
 } from "@/lib/writing";
 
 export function generateMetadata(): Metadata {
-  const latest = getJournalEntries()[0];
-
-  return writingShareMetadata({
-    title: "Journal · Avinoor Singh",
-    description: "A daily record of the year.",
-    path: "/journal",
-    entry: latest,
-  });
+  return writingPageMetadata("/journal", getJournalEntries()[0]);
 }
 
 async function JournalArchive({

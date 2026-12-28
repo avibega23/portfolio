@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { SearchIcon } from "@/components/icons/search-icon";
-import { WritingList } from "@/components/writing-list";
+import { WritingList } from "@/components/writing/writing-list";
 import {
   filterWritingItems,
   groupJournalByMonth,

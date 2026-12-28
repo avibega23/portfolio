@@ -1,9 +1,6 @@
-export type WritingListItem = {
-  slug: string;
-  title: string;
-  date: string;
-  searchText: string;
-};
+import type { WritingListItem } from "@/types/writing";
+
+export type { WritingListItem };
 
 export const writingPageSize = 10;
 

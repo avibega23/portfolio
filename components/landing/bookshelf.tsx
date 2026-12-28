@@ -4,7 +4,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { books, type Book } from "@/lib/books";
+import { books } from "@/config/Books";
+import type { Book } from "@/types/book";
 import { cn } from "@/lib/utils";
 
 type Rect = {

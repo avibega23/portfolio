@@ -1,7 +1,8 @@
 import { cacheLife } from "next/cache";
+import { githubConfig } from "@/config/Github";
 import type { ContributionDay } from "@/lib/contribution-weeks";
 
-export const GITHUB_USERNAME = "avibega23";
+export const GITHUB_USERNAME = githubConfig.username;
 
 export type { ContributionDay };
 

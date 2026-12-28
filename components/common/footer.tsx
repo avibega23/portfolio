@@ -6,9 +6,10 @@ import {
   LinkedInIcon,
   TwitterIcon,
 } from "@/components/icons/brand-icons";
-import { Reveal } from "@/components/reveal";
-import { VisitorCount } from "@/components/visitor-count";
+import { Reveal } from "@/components/common/reveal";
+import { VisitorCount } from "@/components/common/visitor-count";
 import { Tooltip } from "@/components/ui/tooltip";
+import { footerConfig } from "@/config/Footer";
 import {
   blogExpand,
   homeCollapse,
@@ -16,41 +17,13 @@ import {
   projectsExpand,
 } from "@/lib/route-transition";
 
-const quickLinks = [
-  { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
-  { href: "/journal", label: "Journal" },
-  { href: "/resume", label: "Resume" },
-] as const;
-
-const socialLinks = [
-  {
-    label: "Twitter",
-    href: "https://x.com/avibega23",
-    icon: TwitterIcon,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/avibega",
-    icon: LinkedInIcon,
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/avibega23",
-    icon: GitHubIcon,
-  },
-  {
-    label: "LeetCode",
-    href: "https://leetcode.com/u/avibega",
-    icon: LeetCodeIcon,
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/avibega23/",
-    icon: InstagramIcon,
-  },
-] as const;
+const socialIcons = {
+  twitter: TwitterIcon,
+  linkedin: LinkedInIcon,
+  github: GitHubIcon,
+  leetcode: LeetCodeIcon,
+  instagram: InstagramIcon,
+} as const;
 
 export function Footer() {
   return (
@@ -60,13 +33,13 @@ export function Footer() {
           <div className="flex items-start justify-between gap-8">
             <div className="min-w-0">
               <p className="text-xs font-base tracking-tighter text-muted">
-                Quick links
+                {footerConfig.quickLinksLabel}
               </p>
               <nav
-                aria-label="Quick links"
+                aria-label={footerConfig.quickLinksLabel}
                 className="mt-3 flex max-w-[16rem] flex-wrap gap-x-4 gap-y-2 sm:max-w-xs"
               >
-                {quickLinks.map((link) => (
+                {footerConfig.quickLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
@@ -91,28 +64,31 @@ export function Footer() {
 
             <div className="shrink-0">
               <p className="text-xs font-base tracking-tighter text-muted">
-                Social links
+                {footerConfig.socialLinksLabel}
               </p>
               <div className="mt-3 flex items-center gap-3">
-                {socialLinks.map(({ label, href, icon: Icon }) => (
-                  <Tooltip key={label} label={label} side="top">
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={label}
-                      className="text-muted transition-colors duration-200 hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
-                    >
-                      <Icon className="h-5 w-5" />
-                    </a>
-                  </Tooltip>
-                ))}
+                {footerConfig.socialLinks.map(({ id, label, href }) => {
+                  const Icon = socialIcons[id];
+                  return (
+                    <Tooltip key={label} label={label} side="top">
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={label}
+                        className="text-muted transition-colors duration-200 hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+                      >
+                        <Icon className="h-5 w-5" />
+                      </a>
+                    </Tooltip>
+                  );
+                })}
               </div>
             </div>
           </div>
           <div className="mt-8 flex items-center justify-between gap-4">
             <p className="min-w-0 text-[13px] tracking-[-0.01em] text-muted">
-              © 2027 Avinoor Singh. All rights reserved.
+              {footerConfig.copyright}
             </p>
             <VisitorCount />
           </div>

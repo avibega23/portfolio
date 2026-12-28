@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Container from "@/components/container";
-import { PageTransition } from "@/components/page-transition";
-import { Reveal } from "@/components/reveal";
-import { WritingArticle } from "@/components/writing-article";
+import Container from "@/components/common/container";
+import { PageTransition } from "@/components/common/page-transition";
+import { Reveal } from "@/components/common/reveal";
+import { WritingArticle } from "@/components/writing/writing-article";
+import { writingEntryMetadata, writingPageMetadata } from "@/config/Meta";
 import {
   getBlogPost,
   getBlogPosts,
   getWritingNeighbors,
-  writingShareMetadata,
 } from "@/lib/writing";
 
 const emptyBlogSlug = "__placeholder__";
@@ -26,30 +26,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  if (slug === emptyBlogSlug) {
-    return writingShareMetadata({
-      title: "Blog · Avinoor Singh",
-      description: "Notes on the work, written about once a week.",
-      path: "/blog",
-    });
-  }
+  if (slug === emptyBlogSlug) return writingPageMetadata("/blog");
 
   const post = getBlogPost(slug);
-  if (!post) {
-    return writingShareMetadata({
-      title: "Blog · Avinoor Singh",
-      description: "Notes on the work, written about once a week.",
-      path: "/blog",
-    });
-  }
+  if (!post) return writingPageMetadata("/blog");
 
-  return writingShareMetadata({
-    title: `${post.title} · Avinoor Singh`,
-    description: post.description ?? post.title,
-    path: `/blog/${post.slug}`,
-    entry: post,
-    type: "article",
-  });
+  return writingEntryMetadata("/blog", post, `/blog/${post.slug}`);
 }
 
 export default async function BlogPostPage({

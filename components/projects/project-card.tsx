@@ -13,7 +13,7 @@ import { GlobeIcon } from "@/components/icons/globe-icon";
 import {
   ProjectDialog,
   projectGrowTransition,
-} from "@/components/project-dialog";
+} from "@/components/projects/project-dialog";
 import type { Project } from "@/lib/projects";
 
 export function ProjectCard({ project }: { project: Project }) {

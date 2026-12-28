@@ -1,34 +1,26 @@
 import type { Metadata } from "next";
 import { Suspense, ViewTransition } from "react";
-import { shareMetadata, siteDescription, siteName } from "@/lib/share";
-import Container from "@/components/container";
-import Header from "@/components/header";
-import { getSocialProfiles } from "@/lib/social-profiles";
-import Experience, { ExperienceFallback } from "@/components/experience";
-import { Projects } from "@/components/projects";
-import { Blogs, Journaling } from "@/components/writing-sections";
-import { getBlogPosts, getJournalEntries } from "@/lib/writing";
+import Container from "@/components/common/container";
+import { Reveal } from "@/components/common/reveal";
+import { Blogs } from "@/components/landing/blogs";
+import Experience, { ExperienceFallback } from "@/components/landing/experience";
 import {
   GitHubContributions,
   GitHubContributionsFallback,
-} from "@/components/github-contributions";
+} from "@/components/landing/github-contributions";
+import Header from "@/components/landing/header";
+import { HomeHeader } from "@/components/landing/home-header";
+import { Journaling } from "@/components/landing/journaling";
 import {
   LeetCodeContributions,
   LeetCodeContributionsFallback,
-} from "@/components/leetcode-contributions";
-import { Reveal } from "@/components/reveal";
+} from "@/components/landing/leetcode-contributions";
+import { Projects } from "@/components/landing/projects";
+import { generateMetadata as getMetadata } from "@/config/Meta";
 import { routeRiseEnter, routeRiseExit } from "@/lib/route-transition";
+import { getBlogPosts, getJournalEntries } from "@/lib/writing";
 
-export const metadata: Metadata = shareMetadata({
-  title: "Avinoor Singh | Software Engineer",
-  description: siteDescription,
-  path: "/",
-});
-
-async function HomeHeader() {
-  const profiles = await getSocialProfiles();
-  return <Header profiles={profiles} />;
-}
+export const metadata: Metadata = getMetadata("/");
 
 export default function Home() {
   return (

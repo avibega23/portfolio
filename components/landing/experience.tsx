@@ -3,10 +3,10 @@ import {
   ChevronIcon,
   CompanyIcon,
   ExperienceCard,
-} from "@/components/experience-card";
+} from "@/components/experience/experience-card";
+import { experiences } from "@/config/Experience";
 import {
   currentMonthKey,
-  experiences,
   formatExperienceDuration,
   formatExperiencePeriod,
 } from "@/lib/experience";

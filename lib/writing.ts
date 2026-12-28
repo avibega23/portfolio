@@ -2,24 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
-import { shareMetadata } from "@/lib/share";
-import type { WritingListItem } from "@/lib/writing-search";
+import type { WritingEntry, WritingKind, WritingListItem } from "@/types/writing";
 
-export type WritingKind = "blog" | "journal";
-
-export type WritingEntry = {
-  kind: WritingKind;
-  slug: string;
-  title: string;
-  date: string;
-  description?: string;
-  image: string;
-  html: string;
-};
-
-export type WritingNeighbor = Pick<WritingEntry, "slug" | "title" | "date">;
-
-export type { WritingListItem } from "@/lib/writing-search";
+export type {
+  WritingEntry,
+  WritingKind,
+  WritingListItem,
+  WritingNeighbor,
+} from "@/types/writing";
 export {
   filterWritingItems,
   formatWritingDate,
@@ -293,34 +283,10 @@ export function journalYear(entries: WritingEntry[], today?: string) {
   };
 }
 
-export function writingShareImagePath(entry: Pick<WritingEntry, "kind" | "slug">) {
-  return `/og/${entry.kind}/${entry.slug}.jpg`;
-}
-
-export function writingShareMetadata({
-  title,
-  description,
-  path,
-  entry,
-  type = "website",
-}: {
-  title: string;
-  description: string;
-  path: string;
-  entry?: WritingEntry;
-  type?: "website" | "article";
-}) {
-  return shareMetadata({
-    title,
-    description,
-    path,
-    image: entry ? writingShareImagePath(entry) : undefined,
-    alt: entry?.title,
-    type,
-    publishedTime:
-      type === "article" && entry ? `${entry.date}T00:00:00+05:30` : undefined,
-  });
-}
+export {
+  writingShareImagePath,
+  writingShareMetadata,
+} from "@/config/Meta";
 
 export function toWritingListItems(entries: WritingEntry[]): WritingListItem[] {
   return entries.map((entry) => ({

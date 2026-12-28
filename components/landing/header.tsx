@@ -5,13 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ResumeIcon } from "@/components/icons/brand-icons";
-import { HireMeButton } from "@/components/hire-me-button";
-import { SocialLinks } from "@/components/social-links";
+import { HireMeButton } from "@/components/landing/hire-me-button";
+import { SocialLinks } from "@/components/landing/social-links";
 import { Magnetic } from "@/components/ui/magnetic";
-import { currentFocus } from "@/lib/focus";
+import { headerConfig } from "@/config/Header";
 import type { SocialProfiles } from "@/lib/social-profiles";
 
-const roles = ["an engineer", "a developer", "a polymath", "a tech nerd"];
+const roles = headerConfig.roles;
 
 const buttonMotion = {
   scale: 1.02,
@@ -78,8 +78,8 @@ const Header = ({ profiles }: { profiles: SocialProfiles | null }) => {
             <div className="avatar-ring absolute inset-0 rounded-2xl" />
             <div className="absolute inset-0.75 overflow-hidden rounded-[13px] bg-secondary">
               <Image
-                src="/avatar.jpg"
-                alt="Avinoor Singh"
+                src={headerConfig.avatar}
+                alt={headerConfig.name}
                 width={200}
                 height={200}
                 draggable={false}
@@ -90,7 +90,7 @@ const Header = ({ profiles }: { profiles: SocialProfiles | null }) => {
 
           <div className="min-w-0 flex-1">
             <h1 className="text-[29px] leading-none font-bold tracking-[-0.03em] text-primary-black dark:text-primary-white">
-              Avinoor Singh
+              {headerConfig.name}
             </h1>
             <p className="mt-1.5 text-[17px] leading-none">
               <RoleRotator />
@@ -99,13 +99,12 @@ const Header = ({ profiles }: { profiles: SocialProfiles | null }) => {
         </div>
         <div className="flex max-w-xl flex-col gap-1.5">
           <p className="text-[15px] leading-relaxed text-foreground">
-            I build software, automate things and explore the intersection of
-            computer science, physics and mathematics.{" "}
+            {headerConfig.bio}{" "}
           </p>
           <p className="text-[15px] leading-relaxed">
-            <span className="text-muted">{currentFocus.lead} </span>
+            <span className="text-muted">{headerConfig.focus.lead} </span>
             <span className="font-semibold tracking-[-0.01em] text-foreground">
-              {currentFocus.target}
+              {headerConfig.focus.target}
             </span>
           </p>
         </div>

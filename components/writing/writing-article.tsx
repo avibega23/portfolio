@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BackLink } from "@/components/back-link";
+import { BackLink } from "@/components/common/back-link";
 import {
   collapseTransition,
   expandTransition,

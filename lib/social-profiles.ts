@@ -1,26 +1,7 @@
 import { cacheLife } from "next/cache";
+import type { SocialId, SocialProfile, SocialProfiles } from "@/types/social";
 
-export type SocialId =
-  | "twitter"
-  | "instagram"
-  | "linkedin"
-  | "github"
-  | "leetcode";
-
-export type SocialProfile = {
-  id: SocialId;
-  network: string;
-  name: string;
-  handle: string;
-  href: string;
-  avatar: string | null;
-  bio: string | null;
-  pronouns?: string | null;
-  location?: string | null;
-  stats: { label: string; value: string }[];
-};
-
-export type SocialProfiles = Record<SocialId, SocialProfile>;
+export type { SocialId, SocialProfile, SocialProfiles };
 
 const TWITTER_BEARER =
   "AAAAAAAAAAAAAAAAAAAAANRILgAAAAAAnNwIzUejRCOuH5E6I8xnZz4puTs%3D1Zv7ttfk8LF81IUq16cHjhLTvJu4FA33AGWWjCpTnA";

@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
-import { Footer } from "@/components/footer";
-import { MotionScope } from "@/components/motion-scope";
-import Navbar from "@/components/navbar";
-import { ThemeProvider } from "@/components/theme/theme-provider";
-import { ThemeScript } from "@/components/theme/theme-script";
+import { Footer } from "@/components/common/footer";
+import { MotionScope } from "@/components/common/motion-scope";
+import Navbar from "@/components/common/navbar";
+import { ThemeProvider } from "@/components/common/theme/theme-provider";
+import { ThemeScript } from "@/components/common/theme/theme-script";
 import { Analytics } from "@vercel/analytics/next";
-import {
-  shareMetadata,
-  siteDescription,
-  siteName,
-  siteOrigin,
-} from "@/lib/share";
+import { rootMetadata } from "@/config/Meta";
 import "./globals.css";
 
 const schibstedGrotesk = Schibsted_Grotesk({
@@ -19,14 +14,7 @@ const schibstedGrotesk = Schibsted_Grotesk({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteOrigin()),
-  ...shareMetadata({
-    title: siteName,
-    description: siteDescription,
-    path: "/",
-  }),
-};
+export const metadata: Metadata = rootMetadata();
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

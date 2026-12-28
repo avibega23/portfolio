@@ -1,6 +1,6 @@
-import { ProjectCard } from "@/components/project-card";
-import { ViewAllLink } from "@/components/view-all-link";
-import { projects } from "@/lib/projects";
+import { ProjectCard } from "@/components/projects/project-card";
+import { ViewAllLink } from "@/components/common/view-all-link";
+import { projects } from "@/config/Projects";
 import { cn } from "@/lib/utils";
 
 const previewViewAll = true;

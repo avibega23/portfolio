@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Container from "@/components/container";
-import { PageTransition } from "@/components/page-transition";
-import { Reveal } from "@/components/reveal";
-import { WritingArticle } from "@/components/writing-article";
+import Container from "@/components/common/container";
+import { PageTransition } from "@/components/common/page-transition";
+import { Reveal } from "@/components/common/reveal";
+import { WritingArticle } from "@/components/writing/writing-article";
+import { writingEntryMetadata, writingPageMetadata } from "@/config/Meta";
 import {
   getJournalEntries,
   getJournalEntry,
   getWritingNeighbors,
-  writingShareMetadata,
 } from "@/lib/writing";
 
 const emptyJournalDate = "__placeholder__";
@@ -26,30 +26,12 @@ export async function generateMetadata({
   params: Promise<{ date: string }>;
 }): Promise<Metadata> {
   const { date } = await params;
-  if (date === emptyJournalDate) {
-    return writingShareMetadata({
-      title: "Journal · Avinoor Singh",
-      description: "A daily record of the year.",
-      path: "/journal",
-    });
-  }
+  if (date === emptyJournalDate) return writingPageMetadata("/journal");
 
   const entry = getJournalEntry(date);
-  if (!entry) {
-    return writingShareMetadata({
-      title: "Journal · Avinoor Singh",
-      description: "A daily record of the year.",
-      path: "/journal",
-    });
-  }
+  if (!entry) return writingPageMetadata("/journal");
 
-  return writingShareMetadata({
-    title: `${entry.title} · Avinoor Singh`,
-    description: entry.description ?? entry.title,
-    path: `/journal/${entry.slug}`,
-    entry,
-    type: "article",
-  });
+  return writingEntryMetadata("/journal", entry, `/journal/${entry.slug}`);
 }
 
 export default async function JournalEntryPage({

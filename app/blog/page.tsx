@@ -1,26 +1,19 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Container from "@/components/container";
-import { PageTransition } from "@/components/page-transition";
-import { Reveal } from "@/components/reveal";
-import { WritingArchive, WritingArchiveFallback } from "@/components/writing-archive";
+import Container from "@/components/common/container";
+import { PageTransition } from "@/components/common/page-transition";
+import { Reveal } from "@/components/common/reveal";
+import { WritingArchive, WritingArchiveFallback } from "@/components/writing/writing-archive";
+import { writingPageMetadata } from "@/config/Meta";
 import {
   getBlogPosts,
   readWritingPage,
   readWritingQuery,
   toWritingListItems,
-  writingShareMetadata,
 } from "@/lib/writing";
 
 export function generateMetadata(): Metadata {
-  const latest = getBlogPosts()[0];
-
-  return writingShareMetadata({
-    title: "Blog · Avinoor Singh",
-    description: "Notes on the work, written about once a week.",
-    path: "/blog",
-    entry: latest,
-  });
+  return writingPageMetadata("/blog", getBlogPosts()[0]);
 }
 
 async function BlogArchive({

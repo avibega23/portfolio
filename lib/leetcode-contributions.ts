@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
+import { leetcodeConfig } from "@/config/LeetCode";
 
-export const LEETCODE_USERNAME = "avibega";
+export const LEETCODE_USERNAME = leetcodeConfig.username;
 
 export async function getLeetCodeSubmissionCalendar(
   username: string,
