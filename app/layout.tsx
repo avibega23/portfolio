@@ -21,20 +21,6 @@ const schibstedGrotesk = Schibsted_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin()),
-  icons: {
-    icon: [
-      {
-        url: "/favicons/favicon.ico",
-        sizes: "48x48",
-        type: "image/x-icon",
-      },
-      {
-        url: "/favicons/icon.png",
-        sizes: "32x32",
-        type: "image/png",
-      },
-    ],
-  },
   ...shareMetadata({
     title: siteName,
     description: siteDescription,

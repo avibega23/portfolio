@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const siteName = "Avinoor Singh";
 export const siteDescription = "I am an Engineer";
-export const shareImagePath = "/og/og.jpg";
+export const shareImagePath = "/opengraph-image.jpg";
 export const shareImageAlt = "Avinoor Singh portfolio";
 export const shareImageWidth = 1200;
 export const shareImageHeight = 630;
@@ -59,7 +59,7 @@ export function shareMetadata({
     url: pageUrl,
     siteName,
     locale: "en_US",
-    images: [imageMeta],
+    ...(image ? { images: [imageMeta] } : {}),
   };
 
   return {

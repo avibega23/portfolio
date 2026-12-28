@@ -9,19 +9,6 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/og/**": ["./content/**/*", "./public/writing/**/*"],
   },
-  rewrites() {
-    return [
-      { source: "/favicon.ico", destination: "/favicons/favicon.ico" },
-      { source: "/icon.png", destination: "/favicons/icon.png" },
-      { source: "/og.jpg", destination: "/og/og.jpg" },
-      { source: "/og.png", destination: "/og/og.png" },
-      {
-        source: "/opengraph-image.png",
-        destination: "/og/opengraph-image.png",
-      },
-      { source: "/twitter-image.png", destination: "/og/twitter-image.png" },
-    ];
-  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "avatars.githubusercontent.com" },
