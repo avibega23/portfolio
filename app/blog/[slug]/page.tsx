@@ -26,14 +26,29 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  if (slug === emptyBlogSlug) return { title: "Blog · Avinoor Singh" };
+  if (slug === emptyBlogSlug) {
+    return writingShareMetadata({
+      title: "Blog · Avinoor Singh",
+      description: "Notes on the work, written about once a week.",
+      path: "/blog",
+      alt: "Blog",
+    });
+  }
 
   const post = getBlogPost(slug);
-  if (!post) return { title: "Blog · Avinoor Singh" };
+  if (!post) {
+    return writingShareMetadata({
+      title: "Blog · Avinoor Singh",
+      description: "Notes on the work, written about once a week.",
+      path: "/blog",
+      alt: "Blog",
+    });
+  }
 
   return writingShareMetadata({
     title: `${post.title} · Avinoor Singh`,
     description: post.description ?? post.title,
+    path: `/blog/${post.slug}`,
     image: post.image,
     alt: post.title,
   });

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
+import { shareMetadata } from "@/lib/share";
 import type { WritingListItem } from "@/lib/writing-search";
 
 export type WritingKind = "blog" | "journal";
@@ -295,32 +296,24 @@ export function journalYear(entries: WritingEntry[], today?: string) {
 export function writingShareMetadata({
   title,
   description,
+  path,
   image,
   alt,
 }: {
   title: string;
   description: string;
+  path: string;
   image?: string;
   alt: string;
 }) {
-  const images = image ? [{ url: image, alt }] : undefined;
-
-  return {
+  return shareMetadata({
     title,
     description,
-    openGraph: {
-      title,
-      description,
-      type: "article" as const,
-      images,
-    },
-    twitter: {
-      card: "summary_large_image" as const,
-      title,
-      description,
-      images: image ? [image] : undefined,
-    },
-  };
+    path,
+    image,
+    alt,
+    type: "article",
+  });
 }
 
 export function toWritingListItems(entries: WritingEntry[]): WritingListItem[] {

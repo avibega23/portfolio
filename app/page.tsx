@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { Suspense, ViewTransition } from "react";
+import { shareMetadata, siteDescription, siteName } from "@/lib/share";
 import Container from "@/components/container";
 import Header from "@/components/header";
 import { getSocialProfiles } from "@/lib/social-profiles";
@@ -16,6 +18,12 @@ import {
 } from "@/components/leetcode-contributions";
 import { Reveal } from "@/components/reveal";
 import { routeRiseEnter, routeRiseExit } from "@/lib/route-transition";
+
+export const metadata: Metadata = shareMetadata({
+  title: siteName,
+  description: siteDescription,
+  path: "/",
+});
 
 async function HomeHeader() {
   const profiles = await getSocialProfiles();

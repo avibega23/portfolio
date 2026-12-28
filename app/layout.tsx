@@ -6,6 +6,12 @@ import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ThemeScript } from "@/components/theme/theme-script";
 import { Analytics } from "@vercel/analytics/next";
+import {
+  shareMetadata,
+  siteDescription,
+  siteName,
+  siteOrigin,
+} from "@/lib/share";
 import "./globals.css";
 
 const schibstedGrotesk = Schibsted_Grotesk({
@@ -14,14 +20,12 @@ const schibstedGrotesk = Schibsted_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ??
-      (process.env.VERCEL_PROJECT_PRODUCTION_URL
-        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-        : "http://localhost:3000"),
-  ),
-  title: "Avinoor Singh",
-  description: "I am an Engineer",
+  metadataBase: new URL(siteOrigin()),
+  ...shareMetadata({
+    title: siteName,
+    description: siteDescription,
+    path: "/",
+  }),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

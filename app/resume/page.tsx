@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import { BackLink } from "@/components/back-link";
 import Container from "@/components/container";
 import { PageTransition } from "@/components/page-transition";
 import { Reveal } from "@/components/reveal";
 import { homeCollapse } from "@/lib/route-transition";
+import { shareMetadata, siteDescription } from "@/lib/share";
+
+export const metadata: Metadata = shareMetadata({
+  title: "Resume · Avinoor Singh",
+  description: siteDescription,
+  path: "/resume",
+});
 
 export default function ResumePage() {
   return (

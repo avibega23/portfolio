@@ -26,14 +26,29 @@ export async function generateMetadata({
   params: Promise<{ date: string }>;
 }): Promise<Metadata> {
   const { date } = await params;
-  if (date === emptyJournalDate) return { title: "Journal · Avinoor Singh" };
+  if (date === emptyJournalDate) {
+    return writingShareMetadata({
+      title: "Journal · Avinoor Singh",
+      description: "A daily record of the year.",
+      path: "/journal",
+      alt: "Journal",
+    });
+  }
 
   const entry = getJournalEntry(date);
-  if (!entry) return { title: "Journal · Avinoor Singh" };
+  if (!entry) {
+    return writingShareMetadata({
+      title: "Journal · Avinoor Singh",
+      description: "A daily record of the year.",
+      path: "/journal",
+      alt: "Journal",
+    });
+  }
 
   return writingShareMetadata({
     title: `${entry.title} · Avinoor Singh`,
     description: entry.description ?? entry.title,
+    path: `/journal/${entry.slug}`,
     image: entry.image,
     alt: entry.title,
   });

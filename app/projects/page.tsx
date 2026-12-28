@@ -5,10 +5,13 @@ import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
 import { projects } from "@/lib/projects";
 import { routeRiseEnter, routeRiseExit } from "@/lib/route-transition";
+import { shareMetadata, siteDescription } from "@/lib/share";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = shareMetadata({
   title: "Projects · Avinoor Singh",
-};
+  description: siteDescription,
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (
