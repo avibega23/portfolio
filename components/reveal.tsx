@@ -28,7 +28,7 @@ export function Reveal({
   children,
   className,
   delay = 0,
-  y = 10,
+  y = 6,
   blur = false,
   when = "view",
 }: {
@@ -64,7 +64,7 @@ export function Reveal({
       transition={
         instant
           ? { duration: 0 }
-          : { duration: 0.46, delay: visible ? delay : 0, ease }
+          : { duration: 0.32, delay: visible ? delay : 0, ease }
       }
       viewport={{ amount: 0.15 }}
       onViewportEnter={() => {

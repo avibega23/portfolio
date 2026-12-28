@@ -1,18 +1,5 @@
-import { ViewTransition, type ComponentProps, type ReactNode } from "react";
-import { routeRiseEnter, routeRiseExit } from "@/lib/route-transition";
+import type { ReactNode } from "react";
 
-export function PageTransition({
-  children,
-  enter = routeRiseEnter,
-  exit = routeRiseExit,
-}: {
-  children: ReactNode;
-  enter?: ComponentProps<typeof ViewTransition>["enter"];
-  exit?: ComponentProps<typeof ViewTransition>["exit"];
-}) {
-  return (
-    <ViewTransition enter={enter} exit={exit} default="none">
-      {children}
-    </ViewTransition>
-  );
+export function PageTransition({ children }: { children: ReactNode }) {
+  return <div className="page-transition">{children}</div>;
 }

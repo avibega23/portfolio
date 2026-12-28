@@ -50,6 +50,7 @@ const Navbar = () => {
                 <Link
                   key={href}
                   href={href}
+                  prefetch={href === "/" ? true : undefined}
                   transitionTypes={
                     href === "/projects"
                       ? projectsExpand
