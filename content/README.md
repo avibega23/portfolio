@@ -13,14 +13,14 @@ The landing page shows Journaling and Blogs only after at least one entry exists
 ---
 title: The slow morning
 date: "2026-12-27"
-image: /writing/journal/2026-12-27.webp
+description: A short line for the shared preview.
 ---
 
 What happened, what I noticed, what I will carry into tomorrow.
 ```
 
 3. Keep `date` in quotes and identical to the filename.
-4. `image` is required. Put the file in `public/writing/journal/` and point at it with `/writing/journal/...`. The page shows that image under the title, and the same image is the preview when the link is shared.
+4. `image` is optional for a journal. If you omit it, the page and the shared preview both use a generated card with a day grid, the date, and the description. The title stays on the page, not repeated in that card. If you want a photo instead, put the file in `public/writing/journal/` and point at it with `/writing/journal/...`. `description` is optional. If `description` is missing, the generated card uses the opening of the entry.
 5. One file is one day. The journal page shows the current streak, the longest streak, and the written days across the year.
 6. Current streak counts consecutive days through today. If today is still empty, yesterday can keep the streak open. If yesterday is also empty, the current streak is 0. Max streak is the longest consecutive run.
 
@@ -40,7 +40,7 @@ image: /writing/blog/quiet-interfaces.webp
 The post starts here.
 ```
 
-3. `description` is optional. `image` is required. Blog images live in `public/writing/blog/`. The page shows that image under the title, and the same image is the preview when the link is shared.
+3. `description` is optional. `image` is required. Blog images live in `public/writing/blog/`. The page shows that image under the title. The shared link preview is generated from the title, description, and date, and it updates when those change. If `description` is missing, the preview uses the opening of the post.
 
 ## While writing
 

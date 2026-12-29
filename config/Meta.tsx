@@ -69,8 +69,19 @@ export function rootMetadata(): Metadata {
   };
 }
 
-export function writingShareImagePath(entry: Pick<WritingEntry, "kind" | "slug">) {
-  return `/og/${entry.kind}/${entry.slug}.jpg`;
+const writingShareImageVersion = "journal-grid-1";
+
+export function writingShareImagePath(
+  entry: Pick<WritingEntry, "kind" | "slug" | "title" | "date" | "description">,
+) {
+  const version = [
+    writingShareImageVersion,
+    entry.date,
+    entry.title,
+    entry.description ?? "",
+  ].join("|");
+
+  return `/og/${entry.kind}/${entry.slug}.jpg?v=${encodeURIComponent(version)}`;
 }
 
 export function writingShareMetadata({

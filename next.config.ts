@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   // Keep share tags in <head> for every crawler, including ones Next.js does not recognize.
   htmlLimitedBots: /.*/,
   outputFileTracingIncludes: {
-    "/og/**": ["./content/**/*", "./public/writing/**/*"],
+    "/og/**": ["./content/**/*", "./fonts/**/*"],
   },
   images: {
     remotePatterns: [

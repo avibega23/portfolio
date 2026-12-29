@@ -30,6 +30,7 @@ export function WritingArticle({
   const previousLabel = entry.kind === "blog" ? "Previous blog" : "Previous journal";
   const nextLabel = entry.kind === "blog" ? "Next blog" : "Next journal";
   const backText = entry.kind === "blog" ? "Back to blog" : "Back to journal";
+  const generatedCover = entry.image.startsWith("/og/");
 
   return (
     <article className="pt-4">
@@ -45,13 +46,18 @@ export function WritingArticle({
         {entry.title}
       </h1>
 
-      <div className="relative mt-7 aspect-[16/10] overflow-hidden rounded-xl bg-secondary">
+      <div
+        className={`relative mt-7 overflow-hidden rounded-xl bg-secondary ${
+          generatedCover ? "aspect-[1200/630]" : "aspect-[16/10]"
+        }`}
+      >
         <Image
           src={entry.image}
           alt={entry.title}
           fill
           sizes="(max-width: 672px) calc(100vw - 2rem), 640px"
-          className="object-cover"
+          className={generatedCover ? "object-contain" : "object-cover"}
+          unoptimized={generatedCover}
           priority
         />
       </div>

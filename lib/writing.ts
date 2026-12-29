@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
+import { writingShareImagePath } from "@/config/Meta";
 import type { WritingEntry, WritingKind, WritingListItem } from "@/types/writing";
 
 export type {
@@ -172,13 +173,15 @@ function readCollection(kind: WritingKind): WritingEntry[] {
         throw new Error(`${file} needs a title.`);
       }
 
-      if (!image) {
-        throw new Error(`${file} needs an image. That image is the page title image and the link preview.`);
+      if (kind === "blog" && !image) {
+        throw new Error(`${file} needs an image. That image is the page title image.`);
       }
 
-      const imageFile = path.join(process.cwd(), "public", image.replace(/^\//, ""));
-      if (!image.startsWith("/") || !fs.existsSync(imageFile)) {
-        throw new Error(`${file} image must point at a file in public, such as /writing/${kind}/${slug}.webp.`);
+      if (image) {
+        const imageFile = path.join(process.cwd(), "public", image.replace(/^\//, ""));
+        if (!image.startsWith("/") || !fs.existsSync(imageFile)) {
+          throw new Error(`${file} image must point at a file in public, such as /writing/${kind}/${slug}.webp.`);
+        }
       }
 
       if (kind === "blog" && !blogSlugPattern.test(slug)) {
@@ -195,7 +198,15 @@ function readCollection(kind: WritingKind): WritingEntry[] {
         title,
         date,
         description: optionalString(parsed.data.description),
-        image,
+        image:
+          image ??
+          writingShareImagePath({
+            kind,
+            slug,
+            title,
+            date,
+            description: optionalString(parsed.data.description),
+          }),
         html: renderMarkdown(parsed.content.trim()),
       } satisfies WritingEntry;
     });
