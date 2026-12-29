@@ -50,14 +50,21 @@ bun dev
 
 Open [http://localhost:3000/journal](http://localhost:3000/journal) or [http://localhost:3000/blog](http://localhost:3000/blog). If a new file does not appear, refresh the page.
 
-Markdown you can use: paragraphs, headings, lists, links, and images.
+Markdown you can use: headings, emphasis, lists, links, images, quotes, code, tables, footnotes, and the other common Markdown extras.
 
 ```md
-A paragraph with a [link](https://example.com).
+# A heading
 
-## A heading
+A paragraph with a [link](https://example.com), **bold**, and *italic*.
 
 - A list item
+- [x] A finished task
+
+> A short quote
+
+| Syntax | Description |
+| ------ | ----------- |
+| Header | Title |
 
 ![A caption](/writing/journal/2026-12-27.webp)
 ```

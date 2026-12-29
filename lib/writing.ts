@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { marked } from "marked";
 import { writingShareImagePath } from "@/config/Meta";
+import { renderWritingMarkdown } from "@/lib/writing-markdown";
 import type { WritingEntry, WritingKind, WritingListItem } from "@/types/writing";
 
 export type {
@@ -146,11 +146,7 @@ function optionalString(value: unknown) {
 }
 
 function renderMarkdown(markdown: string) {
-  const html = marked.parse(markdown, { async: false, gfm: true });
-  if (typeof html !== "string") {
-    throw new Error("Markdown rendering returned an unexpected result.");
-  }
-  return html.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "");
+  return renderWritingMarkdown(markdown);
 }
 
 function readCollection(kind: WritingKind): WritingEntry[] {

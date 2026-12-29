@@ -65,7 +65,7 @@ export default function JournalPage({
       <Container className="pb-16">
         <div className="pt-4">
           <Reveal when="mount" y={10}>
-            <h1 className="text-2xl font-bold tracking-[-0.03em] text-foreground sm:text-[32px]">
+            <h1 className="text-2xl font-bold tracking-[-0.03em] text-reading-title sm:text-[32px]">
               Journal
             </h1>
             <div className="mt-6">

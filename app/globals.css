@@ -8,11 +8,13 @@
   --secondary-white: #f5f5f4;
   --secondary-black: #888581;
   --ink: #44403c;
+  --reading-title: #44403c;
+  --reading-body: #57534e;
 
   --background: var(--primary-white);
   --foreground: var(--ink);
   --secondary: var(--secondary-white);
-  --muted: var(--secondary-black);
+  --muted: #6b6560;
   --selection-bg: var(--primary-black);
   --selection-fg: var(--primary-white);
   --contrib-0: #eceae7;
@@ -28,7 +30,7 @@
   --shelf: #e3dfda;
   --shelf-book: #c9c3bc;
   --shelf-ink: #44403c;
-  --writing-rule: #e7e5e4;
+  --writing-rule: #d6d3d1;
   --writing-empty: #e7e5e4;
   --writing-written: #78716c;
   color-scheme: light;
@@ -36,6 +38,8 @@
 
 .dark {
   --ink: #e7e5e4;
+  --reading-title: #d6d3d1;
+  --reading-body: #cfcbc6;
   --background: #0c0a09;
   --foreground: var(--ink);
   --secondary: #1c1917;
@@ -55,7 +59,7 @@
   --shelf: #161311;
   --shelf-book: #2c2825;
   --shelf-ink: #e7e5e4;
-  --writing-rule: #292524;
+  --writing-rule: #44403c;
   --writing-empty: #292524;
   --writing-written: #a8a29e;
   color-scheme: dark;
@@ -81,6 +85,8 @@
   --color-secondary-white: var(--secondary-white);
   --color-secondary-black: var(--secondary-black);
   --color-ink: var(--ink);
+  --color-reading-title: var(--reading-title);
+  --color-reading-body: var(--reading-body);
   --color-contrib-0: var(--contrib-0);
   --color-contrib-1: var(--contrib-1);
   --color-contrib-2: var(--contrib-2);
@@ -246,9 +252,15 @@ body {
 }
 
 .writing-body {
-  color: var(--foreground);
-  font-size: 15px;
-  line-height: 1.7;
+  color: var(--reading-body);
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: -0.011em;
+}
+
+.writing-body p,
+.writing-body li {
+  text-wrap: pretty;
 }
 
 .writing-body > :first-child {
@@ -259,50 +271,125 @@ body {
 .writing-body ul,
 .writing-body ol,
 .writing-body blockquote,
-.writing-body pre {
+.writing-body pre,
+.writing-body dl,
+.writing-body .writing-table {
   margin: 0 0 1em;
 }
 
+.writing-body h1,
 .writing-body h2,
-.writing-body h3 {
+.writing-body h3,
+.writing-body h4,
+.writing-body h5,
+.writing-body h6 {
   margin: 1.6em 0 0.45em;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--foreground);
+  line-height: 1.3;
+  color: var(--reading-title);
+}
+
+.writing-body h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .writing-body h2 {
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .writing-body h3 {
-  font-size: 16px;
+  font-size: 17px;
+}
+
+.writing-body h4 {
+  font-size: 15px;
+}
+
+.writing-body h5,
+.writing-body h6 {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.writing-body strong {
+  font-weight: 600;
+}
+
+.writing-body em {
+  font-style: italic;
 }
 
 .writing-body a {
-  color: inherit;
+  color: var(--reading-title);
   text-decoration: underline;
-  text-decoration-color: var(--writing-written);
+  text-decoration-color: color-mix(in srgb, var(--reading-title) 45%, transparent);
   text-underline-offset: 4px;
+  overflow-wrap: anywhere;
 }
 
 .writing-body a:hover {
-  text-decoration-color: var(--foreground);
+  text-decoration-color: var(--reading-title);
 }
 
 .writing-body ul,
 .writing-body ol {
-  padding-left: 1.15em;
+  padding-left: 1.25em;
+}
+
+.writing-body ul {
+  list-style-type: disc;
+  list-style-position: outside;
+}
+
+.writing-body ol {
+  list-style: decimal;
+}
+
+.writing-body ul ul {
+  list-style: circle;
+}
+
+.writing-body ol ol {
+  list-style: lower-alpha;
 }
 
 .writing-body li + li {
-  margin-top: 0.3em;
+  margin-top: 0.45em;
+}
+
+.writing-body li > ul,
+.writing-body li > ol {
+  margin: 0.3em 0 0;
+}
+
+.writing-body li:has(> .writing-check) {
+  list-style: none;
+}
+
+.writing-body .writing-check {
+  margin: 0 0.45em 0 -1.25em;
+  accent-color: var(--foreground);
+  vertical-align: -0.1em;
 }
 
 .writing-body blockquote {
-  border-left: 1px solid var(--writing-rule);
+  border-left: 2px solid var(--writing-rule);
   padding-left: 0.9em;
-  color: var(--muted);
+  color: var(--reading-body);
+}
+
+.writing-body blockquote > :last-child,
+.writing-body li > :last-child {
+  margin-bottom: 0;
+}
+
+.writing-body hr {
+  margin: 1.6em 0;
+  border: 0;
+  border-top: 1px solid var(--writing-rule);
 }
 
 .writing-body code {
@@ -310,11 +397,96 @@ body {
   font-size: 13px;
 }
 
+.writing-body :not(pre) > code {
+  border-radius: 6px;
+  background: var(--secondary);
+  padding: 0.12em 0.38em;
+}
+
 .writing-body pre {
   overflow-x: auto;
   border-radius: 12px;
   background: var(--secondary);
   padding: 0.9em 1em;
+}
+
+.writing-body pre code {
+  padding: 0;
+  background: transparent;
+  line-height: 1.6;
+}
+
+.writing-body .writing-table {
+  overflow-x: auto;
+}
+
+.writing-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.writing-body th,
+.writing-body td {
+  border-bottom: 1px solid var(--writing-rule);
+  padding: 0.55em 0.7em;
+  text-align: left;
+  vertical-align: top;
+}
+
+.writing-body th {
+  font-weight: 600;
+}
+
+.writing-body th[align="center"],
+.writing-body td[align="center"] {
+  text-align: center;
+}
+
+.writing-body th[align="right"],
+.writing-body td[align="right"] {
+  text-align: right;
+}
+
+.writing-body dt {
+  margin-top: 0.7em;
+  font-weight: 600;
+}
+
+.writing-body dt:first-child {
+  margin-top: 0;
+}
+
+.writing-body dd {
+  margin: 0.15em 0 0.35em 1em;
+}
+
+.writing-body del {
+  color: var(--muted);
+}
+
+.writing-body mark {
+  border-radius: 3px;
+  background: color-mix(in srgb, #f0a126 28%, transparent);
+  color: inherit;
+  padding: 0 0.15em;
+}
+
+.writing-body .writing-footnotes {
+  margin-top: 2em;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--writing-rule);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.writing-body .writing-footnotes ol {
+  margin: 0;
+}
+
+.writing-body .writing-footnote-ref a,
+.writing-body .writing-footnote-back {
+  text-decoration: none;
 }
 
 .writing-body img {

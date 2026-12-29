@@ -42,12 +42,12 @@ export function WritingArticle({
       />
 
       <p className="mt-8 text-[13px] tracking-[-0.01em] text-muted">{meta}</p>
-      <h1 className="mt-2 text-2xl font-bold tracking-[-0.03em] text-foreground sm:text-[32px]">
+      <h1 className="mt-2 text-2xl font-bold tracking-[-0.03em] text-reading-title sm:text-[32px]">
         {entry.title}
       </h1>
 
       <div
-        className={`relative mt-7 overflow-hidden rounded-xl bg-secondary ${
+        className={`relative mt-7 overflow-hidden rounded-xl bg-secondary ring-1 ring-writing-rule ${
           generatedCover ? "aspect-[1200/630]" : "aspect-[16/10]"
         }`}
       >
@@ -81,7 +81,7 @@ export function WritingArticle({
               <span className="block text-xs font-semibold tracking-tight text-muted">
                 {previousLabel}
               </span>
-              <span className="mt-1.5 block text-[15px] leading-snug tracking-[-0.015em] text-foreground underline decoration-transparent decoration-1 underline-offset-[5px] transition-[text-decoration-color] duration-200 group-hover:decoration-foreground/40">
+              <span className="mt-1.5 block text-[15px] leading-snug tracking-[-0.015em] text-reading-title underline decoration-transparent decoration-1 underline-offset-[5px] transition-[text-decoration-color] duration-200 group-hover:decoration-foreground/40">
                 {older.title}
               </span>
             </Link>
@@ -97,7 +97,7 @@ export function WritingArticle({
               <span className="block text-xs font-semibold tracking-tight text-muted">
                 {nextLabel}
               </span>
-              <span className="mt-1.5 block text-[15px] leading-snug tracking-[-0.015em] text-foreground underline decoration-transparent decoration-1 underline-offset-[5px] transition-[text-decoration-color] duration-200 group-hover:decoration-foreground/40">
+              <span className="mt-1.5 block text-[15px] leading-snug tracking-[-0.015em] text-reading-title underline decoration-transparent decoration-1 underline-offset-[5px] transition-[text-decoration-color] duration-200 group-hover:decoration-foreground/40">
                 {newer.title}
               </span>
             </Link>
