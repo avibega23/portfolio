@@ -16,7 +16,7 @@ export default function ProjectsPage() {
       default="none"
     >
       <Container className="pb-16">
-        <Reveal when="mount" y={10}>
+        <Reveal when="mount" y={10} fadeOut={false}>
           <div className="pt-4">
             <h1 className="text-2xl font-bold tracking-[-0.03em] text-foreground sm:text-[32px]">
               Projects

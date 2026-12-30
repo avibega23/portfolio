@@ -64,7 +64,7 @@ export default function JournalPage({
     <PageTransition>
       <Container className="pb-16">
         <div className="pt-4">
-          <Reveal when="mount" y={10}>
+          <Reveal when="mount" y={10} fadeOut={false}>
             <h1 className="text-2xl font-bold tracking-[-0.03em] text-reading-title sm:text-[32px]">
               Journal
             </h1>

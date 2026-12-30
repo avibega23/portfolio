@@ -50,7 +50,7 @@ export default async function JournalEntryPage({
   return (
     <PageTransition>
       <Container className="pb-16">
-        <Reveal when="mount" y={10}>
+        <Reveal when="mount" y={10} fadeOut={false}>
           <WritingArticle
             entry={entry}
             backHref="/journal"

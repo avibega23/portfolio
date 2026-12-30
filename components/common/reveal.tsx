@@ -31,6 +31,7 @@ export function Reveal({
   y = 6,
   blur = false,
   when = "view",
+  fadeOut = true,
 }: {
   children: ReactNode;
   className?: string;
@@ -38,6 +39,9 @@ export function Reveal({
   y?: number;
   blur?: boolean;
   when?: "mount" | "view";
+  // Turn off for wrappers around a whole page. The 15% viewport threshold
+  // would hide long content while its last part is still on screen.
+  fadeOut?: boolean;
 }) {
   const reduceMotion = usePrefersReducedMotion();
   const playEnter = usePlayEnter();
@@ -45,6 +49,7 @@ export function Reveal({
   const [skipEnter] = useState(() => instant || !playEnter);
   const [visible, setVisible] = useState(skipEnter || when === "mount");
   const [settled, setSettled] = useState(skipEnter);
+  const trackViewport = fadeOut || when === "view";
   const hidden = {
     opacity: 0,
     y,
@@ -66,16 +71,24 @@ export function Reveal({
           ? { duration: 0 }
           : { duration: 0.32, delay: visible ? delay : 0, ease }
       }
-      viewport={{ amount: 0.15 }}
-      onViewportEnter={() => {
-        setSettled(false);
-        setVisible(true);
-      }}
-      onViewportLeave={() => {
-        if (instant) return;
-        setSettled(false);
-        setVisible(false);
-      }}
+      viewport={trackViewport ? { amount: 0.15 } : undefined}
+      onViewportEnter={
+        trackViewport
+          ? () => {
+              setSettled(false);
+              setVisible(true);
+            }
+          : undefined
+      }
+      onViewportLeave={
+        fadeOut
+          ? () => {
+              if (instant) return;
+              setSettled(false);
+              setVisible(false);
+            }
+          : undefined
+      }
       onAnimationComplete={() => setSettled(true)}
       style={settled ? { filter: "none", transform: "none" } : undefined}
     >
