@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Container from "@/components/common/container";
 import { PageTransition } from "@/components/common/page-transition";
 import { Reveal } from "@/components/common/reveal";
-import { WritingArchive, WritingArchiveFallback } from "@/components/writing/writing-archive";
+import { WritingArchive } from "@/components/writing/writing-archive";
+import { WritingArchiveSkeleton } from "@/components/writing/writing-archive-skeleton";
 import { writingPageMetadata } from "@/config/Meta";
 import {
   getBlogPosts,
@@ -39,7 +40,8 @@ export default function BlogPage({
 }: {
   searchParams: Promise<{ q?: string | string[]; page?: string | string[] }>;
 }) {
-  const postCount = getBlogPosts().length;
+  const posts = getBlogPosts();
+  const postCount = posts.length;
 
   return (
     <PageTransition>
@@ -53,7 +55,7 @@ export default function BlogPage({
               {postCount === 1 ? "1 post" : `${postCount} posts`}
             </p>
             <div className="mt-6">
-              <Suspense fallback={<WritingArchiveFallback />}>
+              <Suspense fallback={<WritingArchiveSkeleton entries={posts} />}>
                 <BlogArchive searchParams={searchParams} />
               </Suspense>
             </div>

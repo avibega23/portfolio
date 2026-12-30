@@ -9,7 +9,10 @@ import {
   LinkedInIcon,
   TwitterIcon,
 } from "@/components/icons/brand-icons";
-import { SocialPreviewCard } from "@/components/landing/social-preview-card";
+import {
+  SocialPreviewCard,
+  SocialPreviewSkeleton,
+} from "@/components/landing/social-preview-card";
 import { Tooltip } from "@/components/ui/tooltip";
 import type { SocialId, SocialProfiles } from "@/lib/social-profiles";
 
@@ -59,10 +62,10 @@ function PreviewStage({
   return (
     <div className="relative w-[268px] overflow-hidden">
       <AnimatePresence mode="wait" initial={false}>
-        {profile ? (
+        {active ? (
           <motion.div
-            key={profile.id}
-            data-preview={profile.id}
+            key={active}
+            data-preview={active}
             initial={reduceMotion ? false : { y: 14, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={reduceMotion ? undefined : { y: -14, opacity: 0 }}
@@ -72,7 +75,11 @@ function PreviewStage({
                 : { duration: 0.28, ease: "easeOut" }
             }
           >
-            <SocialPreviewCard profile={profile} />
+            {profile ? (
+              <SocialPreviewCard profile={profile} />
+            ) : (
+              <SocialPreviewSkeleton />
+            )}
           </motion.div>
         ) : null}
       </AnimatePresence>

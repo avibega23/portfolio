@@ -1,5 +1,7 @@
 import { cacheLife } from "next/cache";
-import type { SocialId, SocialProfile, SocialProfiles } from "@/types/social";
+import { buildContributionWeeks } from "@/lib/contribution-weeks";
+import { getGitHubContributions } from "@/lib/github-contributions";
+import type { SocialActivity, SocialId, SocialPost, SocialProfile, SocialProfiles } from "@/types/social";
 
 export type { SocialId, SocialProfile, SocialProfiles };
 
@@ -151,6 +153,39 @@ function decodeJsonString(value: string) {
   }
 }
 
+function readInstagramPosts(html: string): SocialPost[] {
+  const start = html.indexOf('"polaris_ordered_timeline_connection"');
+  if (start === -1) return [];
+
+  const posts: SocialPost[] = [];
+  const nodes = html.slice(start).split('"node":{"__typename":"XIGPolaris').slice(1);
+  for (const node of nodes) {
+    const id = node.match(/"pk":"(\d+)"/)?.[1];
+    const uri = node.match(/"display_uri":"((?:\\.|[^"\\])*)"/)?.[1];
+    if (!id || !uri || posts.some((post) => post.id === id)) continue;
+
+    const image = decodeJsonString(uri);
+    // Only hosts allowed in next.config.ts can go through next/image.
+    if (!/^https:\/\/[\w.-]+\.cdninstagram\.com\//.test(image)) continue;
+
+    posts.push({ id, image, video: node.includes('"media_type":2') });
+    if (posts.length === 3) break;
+  }
+  return posts;
+}
+
+function readInstagramWebsite(html: string) {
+  const url = html.match(/"bio_links":\[\{[^\]]*?"url":"((?:\\.|[^"\\])*)"/)?.[1];
+  if (!url) return null;
+
+  try {
+    const { hostname, pathname } = new URL(decodeJsonString(url));
+    return `${hostname.replace(/^www\./, "")}${pathname}`.replace(/\/$/, "");
+  } catch {
+    return null;
+  }
+}
+
 async function getInstagramProfile(): Promise<SocialProfile> {
   const fallback: SocialProfile = {
     id: "instagram",
@@ -193,8 +228,14 @@ async function getInstagramProfile(): Promise<SocialProfile> {
       name: title?.split(" (@")[0]?.trim() || fallback.name,
       avatar: image || fallback.avatar,
       bio: biography
-        ? decodeJsonString(biography).replace(/\s+/g, " ").trim() || null
+        ? decodeJsonString(biography)
+            .split("\n")
+            .map((line) => line.replace(/\s+/g, " ").trim())
+            .filter(Boolean)
+            .join("\n") || null
         : null,
+      website: readInstagramWebsite(html),
+      posts: readInstagramPosts(html),
       stats: counts
         ? [
             { label: "Posts", value: counts[3] },
@@ -250,6 +291,21 @@ async function getLinkedInProfile(): Promise<SocialProfile> {
   }
 }
 
+const githubPreviewWeeks = 22;
+
+async function getGitHubActivity(): Promise<SocialActivity | null> {
+  const data = await getGitHubContributions("avibega23");
+  if (!data) return null;
+
+  const cells = buildContributionWeeks(data.contributions)
+    .slice(-githubPreviewWeeks)
+    .flat()
+    .map((day) => (day ? String(Math.min(Math.max(day.level, 0), 4)) : "-"))
+    .join("");
+
+  return { total: formatCount(data.total), cells };
+}
+
 async function getGitHubProfile(): Promise<SocialProfile> {
   const fallback: SocialProfile = {
     id: "github",
@@ -262,21 +318,26 @@ async function getGitHubProfile(): Promise<SocialProfile> {
     stats: [],
   };
 
-  const user = await readJson<{
-    name?: string | null;
-    login?: string;
-    avatar_url?: string;
-    bio?: string | null;
-    followers?: number;
-    public_repos?: number;
-  }>("https://api.github.com/users/avibega23", {
-    headers: {
-      Accept: "application/vnd.github+json",
-      "User-Agent": "portfolio-preview",
-    },
-  });
+  const [user, activity] = await Promise.all([
+    readJson<{
+      name?: string | null;
+      login?: string;
+      avatar_url?: string;
+      bio?: string | null;
+      location?: string | null;
+      followers?: number;
+      following?: number;
+      public_repos?: number;
+    }>("https://api.github.com/users/avibega23", {
+      headers: {
+        Accept: "application/vnd.github+json",
+        "User-Agent": "portfolio-preview",
+      },
+    }),
+    getGitHubActivity(),
+  ]);
 
-  if (!user) return fallback;
+  if (!user) return { ...fallback, activity };
 
   return {
     ...fallback,
@@ -284,9 +345,14 @@ async function getGitHubProfile(): Promise<SocialProfile> {
     handle: user.login ? `@${user.login}` : fallback.handle,
     avatar: user.avatar_url || fallback.avatar,
     bio: user.bio || null,
+    location: user.location || null,
+    activity,
     stats: [
       user.followers != null
         ? { label: "Followers", value: formatCount(user.followers) }
+        : null,
+      user.following != null
+        ? { label: "Following", value: formatCount(user.following) }
         : null,
       user.public_repos != null
         ? { label: "Repos", value: formatCount(user.public_repos) }

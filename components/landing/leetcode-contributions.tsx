@@ -1,5 +1,6 @@
 import { io } from "next/cache";
 import { ContributionDay } from "@/components/contributions/contribution-day";
+import { ContributionSkeleton } from "@/components/contributions/contribution-skeleton";
 import { ContributionScroll } from "@/components/contributions/contribution-scroll";
 import { leetcodeConfig } from "@/config/LeetCode";
 import {
@@ -34,16 +35,12 @@ function levelFor(count: number) {
 
 export function LeetCodeContributionsFallback() {
   return (
-    <section
-      aria-busy="true"
-      aria-label="Loading LeetCode submissions"
-      className="flex w-full flex-col"
-    >
-      <span className="pb-4 text-xs font-semibold tracking-tight text-muted">
-        {leetcodeConfig.label}
-      </span>
-      <div className="h-[148px] animate-pulse rounded-xl bg-secondary" />
-    </section>
+    <ContributionSkeleton
+      label={leetcodeConfig.label}
+      loadingLabel="Loading LeetCode submissions"
+      summary={leetcodeConfig.summary}
+      handle={LEETCODE_USERNAME}
+    />
   );
 }
 

@@ -56,7 +56,7 @@ export function CompanyIcon({
           }
         />
       ) : (
-        <span className="text-sm font-semibold tracking-[-0.03em] text-ink">
+        <span className="text-sm font-semibold tracking-[-0.03em] text-primary-black">
           {company.slice(0, 1)}
         </span>
       )}

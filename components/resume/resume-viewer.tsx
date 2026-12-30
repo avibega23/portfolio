@@ -1,15 +1,10 @@
+import { ResumeFrame } from "@/components/resume/resume-frame";
 import { resumeDownloadUrl, resumeEmbedUrl } from "@/config/Resume";
 
 export function ResumeViewer() {
   return (
     <div className="mt-6">
-      <div className="h-[min(78vh,860px)] overflow-hidden rounded-xl border border-foreground/15 bg-secondary">
-        <iframe
-          title="Resume"
-          src={resumeEmbedUrl()}
-          className="h-full w-full border-0 bg-background"
-        />
-      </div>
+      <ResumeFrame src={resumeEmbedUrl()} />
 
       <div className="mt-3 flex justify-end">
         <a

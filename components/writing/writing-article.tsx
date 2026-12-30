@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SkeletonImage } from "@/components/ui/skeleton-image";
 import Link from "next/link";
 import { BackLink } from "@/components/common/back-link";
 import {
@@ -51,7 +51,7 @@ export function WritingArticle({
           generatedCover ? "aspect-[1200/630]" : "aspect-[16/10]"
         }`}
       >
-        <Image
+        <SkeletonImage
           src={entry.image}
           alt={entry.title}
           fill
@@ -81,7 +81,7 @@ export function WritingArticle({
               <span className="block text-xs font-semibold tracking-tight text-muted">
                 {previousLabel}
               </span>
-              <span className="mt-1.5 block text-[15px] leading-snug tracking-[-0.015em] text-reading-title underline decoration-transparent decoration-1 underline-offset-[5px] transition-[text-decoration-color] duration-200 group-hover:decoration-foreground/40">
+              <span className="mt-1.5 block text-[15px] leading-snug tracking-[-0.015em] text-reading-title underline decoration-transparent decoration-1 underline-offset-[5px] group-hover:decoration-foreground/40">
                 {older.title}
               </span>
             </Link>
@@ -97,7 +97,7 @@ export function WritingArticle({
               <span className="block text-xs font-semibold tracking-tight text-muted">
                 {nextLabel}
               </span>
-              <span className="mt-1.5 block text-[15px] leading-snug tracking-[-0.015em] text-reading-title underline decoration-transparent decoration-1 underline-offset-[5px] transition-[text-decoration-color] duration-200 group-hover:decoration-foreground/40">
+              <span className="mt-1.5 block text-[15px] leading-snug tracking-[-0.015em] text-reading-title underline decoration-transparent decoration-1 underline-offset-[5px] group-hover:decoration-foreground/40">
                 {newer.title}
               </span>
             </Link>

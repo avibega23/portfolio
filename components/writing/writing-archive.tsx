@@ -234,7 +234,7 @@ export function WritingArchive({
             type="button"
             onClick={() => updatePage(paged.page - 1)}
             disabled={paged.page <= 1}
-            className="text-foreground underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-200 hover:decoration-foreground/40 disabled:pointer-events-none disabled:text-muted disabled:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+            className="text-foreground underline decoration-transparent underline-offset-4 hover:decoration-foreground/40 disabled:pointer-events-none disabled:text-muted disabled:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
           >
             Previous
           </button>
@@ -245,21 +245,12 @@ export function WritingArchive({
             type="button"
             onClick={() => updatePage(paged.page + 1)}
             disabled={paged.page >= paged.totalPages}
-            className="text-foreground underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-200 hover:decoration-foreground/40 disabled:pointer-events-none disabled:text-muted disabled:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
+            className="text-foreground underline decoration-transparent underline-offset-4 hover:decoration-foreground/40 disabled:pointer-events-none disabled:text-muted disabled:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
           >
             Next
           </button>
         </nav>
       ) : null}
-    </div>
-  );
-}
-
-export function WritingArchiveFallback() {
-  return (
-    <div aria-hidden="true">
-      <div className="h-10 border-b border-writing-rule" />
-      <div className="mt-6 h-24" />
     </div>
   );
 }

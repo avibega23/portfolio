@@ -5,7 +5,8 @@ import Container from "@/components/common/container";
 import { JournalYear, JournalYearLive } from "@/components/writing/journal-year";
 import { PageTransition } from "@/components/common/page-transition";
 import { Reveal } from "@/components/common/reveal";
-import { WritingArchive, WritingArchiveFallback } from "@/components/writing/writing-archive";
+import { WritingArchive } from "@/components/writing/writing-archive";
+import { WritingArchiveSkeleton } from "@/components/writing/writing-archive-skeleton";
 import { writingPageMetadata } from "@/config/Meta";
 import {
   getJournalEntries,
@@ -75,7 +76,7 @@ export default function JournalPage({
             </div>
           </Reveal>
           <div className="mt-10">
-            <Suspense fallback={<WritingArchiveFallback />}>
+            <Suspense fallback={<WritingArchiveSkeleton entries={entries} groupMonths />}>
               <JournalArchive searchParams={searchParams} />
             </Suspense>
           </div>

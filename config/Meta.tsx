@@ -69,7 +69,7 @@ export function rootMetadata(): Metadata {
   };
 }
 
-const writingShareImageVersion = "journal-grid-1";
+const writingShareImageVersion = "journal-grid-2";
 
 export function writingShareImagePath(
   entry: Pick<WritingEntry, "kind" | "slug" | "title" | "date" | "description">,

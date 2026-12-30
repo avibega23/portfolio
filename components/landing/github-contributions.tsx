@@ -1,4 +1,5 @@
 import { ContributionDay } from "@/components/contributions/contribution-day";
+import { ContributionSkeleton } from "@/components/contributions/contribution-skeleton";
 import { ContributionScroll } from "@/components/contributions/contribution-scroll";
 import { githubConfig } from "@/config/Github";
 import {
@@ -21,16 +22,12 @@ const levelClass = [
 
 export function GitHubContributionsFallback() {
   return (
-    <section
-      aria-busy="true"
-      aria-label="Loading GitHub contributions"
-      className="flex w-full flex-col"
-    >
-      <span className="pb-4 text-xs font-semibold tracking-tight text-muted">
-        {githubConfig.label}
-      </span>
-      <div className="h-[148px] animate-pulse rounded-xl bg-secondary" />
-    </section>
+    <ContributionSkeleton
+      label={githubConfig.label}
+      loadingLabel="Loading GitHub contributions"
+      summary={githubConfig.summary}
+      handle={`@${GITHUB_USERNAME}`}
+    />
   );
 }
 

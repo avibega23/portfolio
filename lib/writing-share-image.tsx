@@ -3,6 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { cacheLife } from "next/cache";
 import sharp from "sharp";
+import { readSharePalette, type SharePalette } from "@/lib/palette";
 import {
   shareImageHeight,
   shareImageWidth,
@@ -64,10 +65,12 @@ function JournalShareCard({
   day,
   dateLabel,
   description,
+  palette,
 }: {
   day: number;
   dateLabel: string;
   description: string;
+  palette: SharePalette;
 }) {
   const marks = journalMarks(day);
   const rows = [0, 1, 2, 3, 4].map((row) => marks.slice(row * 7, row * 7 + 7));
@@ -78,8 +81,8 @@ function JournalShareCard({
         width: "100%",
         height: "100%",
         display: "flex",
-        background: "#0c0a09",
-        color: "#e7e5e4",
+        background: palette.background,
+        color: palette.text,
         fontFamily: "Schibsted Grotesk",
         padding: "56px 64px",
       }}
@@ -98,7 +101,7 @@ function JournalShareCard({
             justifyContent: "space-between",
             width: 340,
             paddingRight: 48,
-            borderRight: "1px solid #292524",
+            borderRight: `1px solid ${palette.border}`,
           }}
         >
           <div
@@ -107,7 +110,7 @@ function JournalShareCard({
               fontSize: 20,
               fontWeight: 500,
               letterSpacing: 3.2,
-              color: "#a8a29e",
+              color: palette.muted,
             }}
           >
             JOURNAL
@@ -137,13 +140,13 @@ function JournalShareCard({
                       marginRight: 12,
                       borderRadius: 8,
                       background: mark.current
-                        ? "#e7e5e4"
+                        ? palette.text
                         : mark.marked
-                          ? "#44403c"
-                          : "#1c1917",
+                          ? palette.mark
+                          : palette.surface,
                       border: mark.current
-                        ? "1px solid #e7e5e4"
-                        : "1px solid #292524",
+                        ? `1px solid ${palette.text}`
+                        : `1px solid ${palette.border}`,
                     }}
                   />
                 ))}
@@ -156,7 +159,7 @@ function JournalShareCard({
               display: "flex",
               fontSize: 22,
               fontWeight: 500,
-              color: "#e7e5e4",
+              color: palette.text,
             }}
           >
             Day {day}
@@ -176,7 +179,7 @@ function JournalShareCard({
             style={{
               display: "flex",
               fontSize: 22,
-              color: "#a8a29e",
+              color: palette.muted,
             }}
           >
             {dateLabel}
@@ -193,7 +196,7 @@ function JournalShareCard({
                 display: "flex",
                 width: 72,
                 height: 2,
-                background: "#a8a29e",
+                background: palette.muted,
               }}
             />
             <div
@@ -204,7 +207,7 @@ function JournalShareCard({
                 fontSize: 34,
                 fontWeight: 400,
                 lineHeight: 1.35,
-                color: "#e7e5e4",
+                color: palette.text,
               }}
             >
               {description}
@@ -223,7 +226,7 @@ function JournalShareCard({
                 display: "flex",
                 fontSize: 22,
                 fontWeight: 500,
-                color: "#e7e5e4",
+                color: palette.text,
               }}
             >
               Avinoor Singh
@@ -232,7 +235,7 @@ function JournalShareCard({
               style={{
                 display: "flex",
                 fontSize: 20,
-                color: "#78716c",
+                color: palette.faint,
               }}
             >
               avibega.tech
@@ -245,6 +248,18 @@ function JournalShareCard({
 }
 
 export async function renderWritingShareImage(entry: WritingEntry) {
+  try {
+    // Passing the palette in keeps it part of the cache key.
+    return await renderCachedShareImage(entry, readSharePalette());
+  } catch {
+    return null;
+  }
+}
+
+async function renderCachedShareImage(
+  entry: WritingEntry,
+  palette: SharePalette,
+) {
   "use cache";
   cacheLife("max");
 
@@ -262,6 +277,7 @@ export async function renderWritingShareImage(entry: WritingEntry) {
           day={dayOfYear(entry.date)}
           dateLabel={formatWritingDateLong(entry.date)}
           description={description}
+          palette={palette}
         />
       ) : (
         <div
@@ -269,8 +285,8 @@ export async function renderWritingShareImage(entry: WritingEntry) {
             width: "100%",
             height: "100%",
             display: "flex",
-            background: "#0c0a09",
-            color: "#e7e5e4",
+            background: palette.background,
+            color: palette.text,
             fontFamily: "Schibsted Grotesk",
             padding: "64px 72px",
           }}
@@ -297,7 +313,7 @@ export async function renderWritingShareImage(entry: WritingEntry) {
                   fontSize: 22,
                   fontWeight: 500,
                   letterSpacing: 3.2,
-                  color: "#a8a29e",
+                  color: palette.muted,
                 }}
               >
                 BLOG
@@ -307,7 +323,7 @@ export async function renderWritingShareImage(entry: WritingEntry) {
                   display: "flex",
                   fontSize: 22,
                   fontWeight: 400,
-                  color: "#a8a29e",
+                  color: palette.muted,
                 }}
               >
                 {dateLabel}
@@ -327,7 +343,7 @@ export async function renderWritingShareImage(entry: WritingEntry) {
                   fontWeight: 700,
                   lineHeight: 1.05,
                   letterSpacing: -1.6,
-                  color: "#f5f5f4",
+                  color: palette.strong,
                 }}
               >
                 {entry.title}
@@ -340,7 +356,7 @@ export async function renderWritingShareImage(entry: WritingEntry) {
                   fontSize: 28,
                   fontWeight: 400,
                   lineHeight: 1.35,
-                  color: "#a8a29e",
+                  color: palette.muted,
                 }}
               >
                 {description}
@@ -352,7 +368,7 @@ export async function renderWritingShareImage(entry: WritingEntry) {
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                borderTop: "1px solid #292524",
+                borderTop: `1px solid ${palette.border}`,
                 paddingTop: 28,
               }}
             >
@@ -361,7 +377,7 @@ export async function renderWritingShareImage(entry: WritingEntry) {
                   display: "flex",
                   fontSize: 22,
                   fontWeight: 500,
-                  color: "#e7e5e4",
+                  color: palette.text,
                 }}
               >
                 Avinoor Singh
@@ -371,7 +387,7 @@ export async function renderWritingShareImage(entry: WritingEntry) {
                   display: "flex",
                   fontSize: 20,
                   fontWeight: 400,
-                  color: "#78716c",
+                  color: palette.faint,
                 }}
               >
                 avibega.tech
@@ -393,7 +409,7 @@ export async function renderWritingShareImage(entry: WritingEntry) {
     );
 
     const jpeg = await sharp(Buffer.from(await image.arrayBuffer()))
-      .flatten({ background: "#0c0a09" })
+      .flatten({ background: palette.background })
       .jpeg({ quality: 86, progressive: false })
       .toBuffer();
 

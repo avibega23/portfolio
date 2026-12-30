@@ -4,6 +4,7 @@ import {
   CompanyIcon,
   ExperienceCard,
 } from "@/components/experience/experience-card";
+import { Skeleton, SkeletonLine } from "@/components/ui/skeleton";
 import { experiences } from "@/config/Experience";
 import {
   currentMonthKey,
@@ -38,7 +39,9 @@ export function ExperienceFallback() {
                 <p className="text-[13px] font-medium tracking-[-0.01em] text-muted">
                   {formatExperiencePeriod(experience.start, experience.end)}
                 </p>
-                <span className="mt-0.5 ml-auto block h-[11px] w-8 rounded-full bg-secondary" />
+                <SkeletonLine className="mt-0.5 justify-end text-[13px]">
+                  <Skeleton className="h-2.5 w-12" rounded="rounded-sm" />
+                </SkeletonLine>
               </div>
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-full text-muted">
                 <ChevronIcon className="h-4 w-4" />

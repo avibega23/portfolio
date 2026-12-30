@@ -2,13 +2,22 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Wider screens that can hover. Phones and touch screens keep static UI. */
+@custom-variant can-hover {
+  @media (width >= 40rem) and (hover: hover) {
+    @slot;
+  }
+}
+
+/* The single palette for the whole site. Define every color here and use
+   tokens everywhere else. lib/palette.ts reads these for share images. */
 :root {
-  --primary-white: #fafaf9;
+  --primary-white: #f3f2f0;
   --primary-black: #292524;
-  --secondary-white: #f5f5f4;
+  --secondary-white: #ecebe8;
   --secondary-black: #888581;
   --ink: #44403c;
-  --reading-title: #44403c;
+  --reading-title: var(--ink);
   --reading-body: #57534e;
 
   --background: var(--primary-white);
@@ -17,51 +26,114 @@
   --muted: #6b6560;
   --selection-bg: var(--primary-black);
   --selection-fg: var(--primary-white);
-  --contrib-0: #eceae7;
+  --contrib-0: #e5e3e0;
   --contrib-1: #b7e4c0;
   --contrib-2: #6dcc86;
   --contrib-3: #2f9e52;
   --contrib-4: #1b6b38;
-  --leetcode-0: #eceae7;
+  --leetcode-0: var(--contrib-0);
   --leetcode-1: #fde4b8;
   --leetcode-2: #f6c56a;
   --leetcode-3: #f0a126;
   --leetcode-4: #d97706;
   --shelf: #e3dfda;
   --shelf-book: #c9c3bc;
-  --shelf-ink: #44403c;
+  --shelf-ink: var(--ink);
   --writing-rule: #d6d3d1;
-  --writing-empty: #e7e5e4;
+  --writing-empty: #e1dfdc;
   --writing-written: #78716c;
+  --writing-mark: #f0a126;
+  --skeleton: color-mix(in srgb, var(--foreground) 9%, var(--background));
+  --skeleton-shine: color-mix(in srgb, var(--foreground) 3%, var(--background));
+  --danger: #b4413a;
+  --dialog: var(--background);
+  --dialog-field: #e9e8e5;
+  --dialog-field-focus: #e4e3e0;
+  --dialog-footer: var(--secondary);
+  --dialog-border: #d9d7d4;
+  --dialog-overlay: color-mix(in srgb, var(--primary-black) 40%, transparent);
+  --success: #2f8a4f;
+  --overlay: color-mix(in srgb, var(--primary-black) 45%, transparent);
+  --logo-shadow: color-mix(in srgb, var(--primary-black) 5%, transparent);
+  --logo-edge: color-mix(in srgb, var(--primary-black) 22%, transparent);
+  --silver-1: #8d959c;
+  --silver-2: #eceef0;
+  --silver-3: #6f787f;
+  --silver-4: #d5d9dd;
+  --silver-5: #9aa3aa;
+
+  /* Platform accents for the social preview cards. */
+  --twitter: #1d8fe0;
+  --linkedin: #0a66c2;
+  --linkedin-banner-from: #0a5cad;
+  --linkedin-banner-via: #3f86c9;
+  --linkedin-banner-to: #9cc3e4;
+  --linkedin-banner-ink: var(--primary-white);
+  --instagram-from: #f9ce34;
+  --instagram-warm: #f77737;
+  --instagram-via: #ee2a7b;
+  --instagram-to: #6228d7;
+  --instagram-link: #3b4a8c;
+  --instagram-media: #f3f2f0;
+  --leetcode-accent: #b8650a;
+  --leetcode-easy: #00897a;
+  --leetcode-medium: #a87400;
+  --leetcode-hard: #d92b4f;
   color-scheme: light;
 }
 
 .dark {
-  --ink: #e7e5e4;
-  --reading-title: #d6d3d1;
-  --reading-body: #cfcbc6;
+  --primary-white: #e8e6e3;
+  --secondary-white: var(--ink);
+  --ink: #dcdad7;
+  --reading-title: #d0cdca;
+  --reading-body: #c9c6c2;
   --background: #0c0a09;
   --foreground: var(--ink);
   --secondary: #1c1917;
   --muted: #a8a29e;
-  --selection-bg: #fafaf9;
-  --selection-fg: #292524;
-  --contrib-0: #1c1917;
+  --selection-bg: var(--primary-white);
+  --selection-fg: var(--primary-black);
+  --contrib-0: var(--secondary);
   --contrib-1: #0f3d24;
   --contrib-2: #176b38;
   --contrib-3: #2ea34f;
   --contrib-4: #3ddc6a;
-  --leetcode-0: #1c1917;
+  --leetcode-0: var(--contrib-0);
   --leetcode-1: #5c3d12;
   --leetcode-2: #9a6414;
   --leetcode-3: #e09420;
   --leetcode-4: #ffb340;
   --shelf: #161311;
   --shelf-book: #2c2825;
-  --shelf-ink: #e7e5e4;
+  --shelf-ink: var(--ink);
   --writing-rule: #44403c;
-  --writing-empty: #292524;
-  --writing-written: #a8a29e;
+  --writing-empty: var(--primary-black);
+  --writing-written: var(--muted);
+  --share-faint: #78716c;
+  --skeleton: color-mix(in srgb, var(--foreground) 8%, var(--background));
+  --skeleton-shine: color-mix(in srgb, var(--foreground) 14%, var(--background));
+  --danger: #e58a82;
+  --dialog: #1a1716;
+  --dialog-field: #262220;
+  --dialog-field-focus: #2c2826;
+  --dialog-footer: #151312;
+  --dialog-border: #332e2b;
+  --dialog-overlay: color-mix(in srgb, var(--background) 60%, transparent);
+  --success: #6cc58a;
+  --overlay: color-mix(in srgb, var(--background) 70%, transparent);
+  --logo-shadow: color-mix(in srgb, var(--background) 60%, transparent);
+  --logo-edge: color-mix(in srgb, var(--primary-white) 22%, transparent);
+  --twitter: #4aa8ee;
+  --linkedin: #70b5f9;
+  --linkedin-banner-from: #0d3f73;
+  --linkedin-banner-via: #1d5a94;
+  --linkedin-banner-to: #4a7cab;
+  --instagram-link: #c3cdee;
+  --leetcode-accent: #ffa116;
+  --leetcode-easy: #00b8a3;
+  --leetcode-medium: #ffc01e;
+  --leetcode-hard: #ff375f;
   color-scheme: dark;
 }
 
@@ -103,6 +175,25 @@
   --color-writing-rule: var(--writing-rule);
   --color-writing-empty: var(--writing-empty);
   --color-writing-written: var(--writing-written);
+  --color-overlay: var(--overlay);
+  --color-danger: var(--danger);
+  --color-dialog: var(--dialog);
+  --color-dialog-field: var(--dialog-field);
+  --color-dialog-field-focus: var(--dialog-field-focus);
+  --color-dialog-footer: var(--dialog-footer);
+  --color-dialog-border: var(--dialog-border);
+  --color-dialog-overlay: var(--dialog-overlay);
+  --color-success: var(--success);
+  --color-skeleton: var(--skeleton);
+  --color-twitter: var(--twitter);
+  --color-linkedin: var(--linkedin);
+  --color-linkedin-banner-ink: var(--linkedin-banner-ink);
+  --color-instagram-link: var(--instagram-link);
+  --color-instagram-media: var(--instagram-media);
+  --color-leetcode-accent: var(--leetcode-accent);
+  --color-leetcode-easy: var(--leetcode-easy);
+  --color-leetcode-medium: var(--leetcode-medium);
+  --color-leetcode-hard: var(--leetcode-hard);
   --font-sans: var(--font-schibsted);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
@@ -467,7 +558,7 @@ body {
 
 .writing-body mark {
   border-radius: 3px;
-  background: color-mix(in srgb, #f0a126 28%, transparent);
+  background: color-mix(in srgb, var(--writing-mark) 28%, transparent);
   color: inherit;
   padding: 0 0.15em;
 }
@@ -528,8 +619,8 @@ body {
   overflow: hidden;
   isolation: isolate;
   border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 1px 1px rgb(41 37 36 / 0.05);
+  background: var(--primary-white);
+  box-shadow: 0 1px 1px var(--logo-shadow);
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -540,17 +631,12 @@ body {
   inset: 0;
   z-index: 1;
   border-radius: inherit;
-  border: 1px solid rgb(41 37 36 / 0.22);
+  border: 1px solid var(--logo-edge);
   pointer-events: none;
 }
 
 .dark .company-logo {
-  background: #fff;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.42);
-}
-
-.dark .company-logo::after {
-  border-color: rgb(255 255 255 / 0.22);
+  box-shadow: 0 1px 2px var(--logo-shadow);
 }
 
 .company-logo-image {
@@ -567,16 +653,135 @@ body {
   transform: scale(1.12);
 }
 
+.twitter-banner {
+  background:
+    radial-gradient(
+      70% 160% at 100% 0%,
+      color-mix(in srgb, var(--twitter) 34%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 120% at 0% 100%,
+      color-mix(in srgb, var(--twitter) 12%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--foreground) 16%, var(--background)),
+      color-mix(in srgb, var(--foreground) 5%, var(--background))
+    );
+}
+
+.twitter-banner-lines {
+  background: repeating-linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--foreground) 9%, transparent) 0 1px,
+    transparent 1px 10px
+  );
+  mask-image: linear-gradient(to right, transparent 10%, var(--foreground));
+}
+
+.twitter-glow {
+  background: radial-gradient(
+    90% 90px at 20% 50px,
+    color-mix(in srgb, var(--twitter) 8%, transparent),
+    transparent
+  );
+}
+
+.linkedin-banner {
+  background:
+    radial-gradient(
+      circle at 62% 160%,
+      color-mix(in srgb, var(--linkedin-banner-ink) 16%, transparent) 0 40px,
+      color-mix(in srgb, var(--linkedin-banner-ink) 8%, transparent) 41px 68px,
+      transparent 69px
+    ),
+    radial-gradient(
+      circle at 12% -80%,
+      color-mix(in srgb, var(--linkedin-banner-ink) 14%, transparent) 0 56px,
+      transparent 57px
+    ),
+    linear-gradient(
+      290deg,
+      var(--linkedin-banner-from) 0%,
+      var(--linkedin-banner-via) 55%,
+      var(--linkedin-banner-to) 100%
+    );
+}
+
+.instagram-glow {
+  background:
+    radial-gradient(
+      65% 120px at 0% 0%,
+      color-mix(in srgb, var(--instagram-to) 20%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      60% 100px at 50% -20px,
+      color-mix(in srgb, var(--instagram-via) 18%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      60% 120px at 100% 0%,
+      color-mix(in srgb, var(--instagram-warm) 18%, transparent),
+      transparent
+    );
+}
+
+.instagram-ring {
+  background: conic-gradient(
+    from 200deg,
+    var(--instagram-from),
+    var(--instagram-warm) 22%,
+    var(--instagram-via) 45%,
+    var(--instagram-to) 68%,
+    var(--instagram-via) 84%,
+    var(--instagram-warm) 93%,
+    var(--instagram-from)
+  );
+}
+
+.instagram-ring-halo {
+  position: absolute;
+  inset: 2px;
+  border-radius: 9999px;
+  filter: blur(10px);
+  opacity: 0.35;
+}
+
+.leetcode-glow {
+  background: radial-gradient(
+    75% 55% at 100% 0%,
+    color-mix(in srgb, var(--leetcode-accent) 14%, transparent),
+    transparent
+  );
+}
+
+.github-glow {
+  background:
+    radial-gradient(
+      70% 130px at 100% 0%,
+      color-mix(in srgb, var(--contrib-3) 16%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      60% 110px at 0% 100%,
+      color-mix(in srgb, var(--contrib-3) 8%, transparent),
+      transparent
+    );
+}
+
 .avatar-ring {
   background: conic-gradient(
     from var(--silver-angle),
-    #8d959c,
-    #f7f8f9,
-    #6f787f,
-    #d5d9dd,
-    #9aa3aa,
-    #f7f8f9,
-    #8d959c
+    var(--silver-1),
+    var(--silver-2),
+    var(--silver-3),
+    var(--silver-4),
+    var(--silver-5),
+    var(--silver-2),
+    var(--silver-1)
   );
 }
 
@@ -593,5 +798,55 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .avatar-frame:hover .avatar-ring {
     animation: none;
+  }
+}
+
+/* Loading skeletons. The shine is fixed to the viewport so every block on
+   the page shares one sweep. */
+.skeleton {
+  background-color: var(--skeleton);
+  background-image: linear-gradient(
+    100deg,
+    transparent 35%,
+    var(--skeleton-shine) 50%,
+    transparent 65%
+  );
+  background-size: 200% 100%;
+  background-attachment: fixed;
+}
+
+@layer components {
+  .skeleton {
+    animation: skeleton-sweep 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes skeleton-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@layer components {
+  .skeleton {
+    display: inline-block;
+  }
+}
+
+/* Cuts one skeleton into the 10px cells and 3px gaps of a contribution graph. */
+.skeleton-cells {
+  mask-image:
+    repeating-linear-gradient(to right, var(--foreground) 0 10px, transparent 10px 13px),
+    repeating-linear-gradient(to bottom, var(--foreground) 0 10px, transparent 10px 13px);
+  mask-composite: intersect;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    background-image: none;
+    animation: none !important;
   }
 }

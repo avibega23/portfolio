@@ -1,5 +1,6 @@
 import { io } from "next/cache";
 import Link from "next/link";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip } from "@/components/ui/tooltip";
 import { journalExpand } from "@/lib/route-transition";
 import {
@@ -11,6 +12,18 @@ import {
 
 function streakLabel(count: number) {
   return count === 1 ? "1 day" : `${count} days`;
+}
+
+function Streak({ count }: { count: number | null }) {
+  if (count === null) {
+    return (
+      <>
+        <Skeleton className="h-2.5 w-9" rounded="rounded-sm" />
+        <span className="sr-only">loading</span>
+      </>
+    );
+  }
+  return <span className="text-foreground">{streakLabel(count)}</span>;
 }
 
 export function JournalYear({
@@ -30,18 +43,12 @@ export function JournalYear({
         </p>
         <p className="ml-auto text-right text-[13px] tracking-[-0.01em] text-muted tabular-nums">
           Current streak{" "}
-          <span className="text-foreground">
-            {year.currentStreak === null
-              ? "—"
-              : streakLabel(year.currentStreak)}
-          </span>
+          <Streak count={year.currentStreak} />
           <span aria-hidden="true" className="px-2 text-writing-written">
             ·
           </span>
           Max streak{" "}
-          <span className="text-foreground">
-            {year.maxStreak === null ? "—" : streakLabel(year.maxStreak)}
-          </span>
+          <Streak count={year.maxStreak} />
         </p>
       </div>
 

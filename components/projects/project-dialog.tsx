@@ -112,7 +112,7 @@ export function ProjectDialog({
         >
           <motion.div
             aria-hidden="true"
-            className="absolute inset-0 bg-primary-black/45 dark:bg-black/60"
+            className="absolute inset-0 bg-overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

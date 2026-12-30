@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/ui/skeleton-image";
 import {
   LayoutGroup,
   motion,
@@ -94,7 +94,7 @@ export function ProjectCard({ project }: { project: Project }) {
         >
           <span className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
             {project.image ? (
-              <Image
+              <SkeletonImage
                 src={project.image}
                 alt=""
                 fill

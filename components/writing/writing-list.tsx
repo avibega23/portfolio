@@ -24,7 +24,7 @@ export function WritingList({
             transitionTypes={expandTransition(basePath)}
             className="group flex items-baseline justify-between gap-6 py-2 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/40"
           >
-            <span className="min-w-0 text-[15px] leading-snug tracking-[-0.015em] text-foreground underline decoration-transparent decoration-1 underline-offset-[5px] transition-[text-decoration-color] duration-200 group-hover:decoration-foreground/40 group-focus-visible:decoration-foreground/40">
+            <span className="min-w-0 text-[15px] leading-snug tracking-[-0.015em] text-foreground underline decoration-transparent decoration-1 underline-offset-[5px] group-hover:decoration-foreground/40 group-focus-visible:decoration-foreground/40">
               {entry.title}
             </span>
             <time

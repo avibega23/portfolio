@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowUpRightIcon } from "@/components/icons/arrow-up-right-icon";
 import { ResumeIcon } from "@/components/icons/brand-icons";
-import { HireMeButton } from "@/components/landing/hire-me-button";
+import { SayHiButton } from "@/components/landing/say-hi-button";
 import { SocialLinks } from "@/components/landing/social-links";
 import { Magnetic } from "@/components/ui/magnetic";
 import { headerConfig } from "@/config/Header";
@@ -114,16 +115,22 @@ const Header = ({ profiles }: { profiles: SocialProfiles | null }) => {
             <MotionLink
               href="/resume"
               whileHover={reduceMotion ? undefined : buttonMotion}
-              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-transparent px-3 py-2 text-xs font-medium text-foreground outline outline-1 -outline-offset-[0.5px] outline-foreground/20 transition-colors hover:bg-secondary"
+              className="group inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-transparent px-3 py-2 text-xs font-medium text-foreground outline outline-1 -outline-offset-[0.5px] outline-foreground/20 transition-colors hover:bg-secondary"
             >
               <ResumeIcon className="block h-3.5 w-3.5 shrink-0" />
               <span className="inline-flex items-center leading-none">
                 Resume
+                <span
+                  aria-hidden="true"
+                  className="hidden w-0 shrink-0 transition-[width,margin] duration-200 ease-out group-hover:ml-1 group-hover:w-3 group-focus-visible:ml-1 group-focus-visible:w-3 can-hover:inline-flex motion-reduce:transition-none"
+                >
+                  <ArrowUpRightIcon className="block h-3 w-3 shrink-0 -translate-x-1 translate-y-1 opacity-0 transition-[opacity,translate] duration-200 ease-out group-hover:translate-0 group-hover:opacity-100 group-focus-visible:translate-0 group-focus-visible:opacity-100 motion-reduce:translate-0 motion-reduce:transition-none" />
+                </span>
               </span>
             </MotionLink>
           </Magnetic>
           <Magnetic springOptions={{ bounce: 0 }} intensity={0.3}>
-            <HireMeButton />
+            <SayHiButton />
           </Magnetic>
         </div>
 
