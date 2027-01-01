@@ -1,6 +1,6 @@
 export const resumeConfig = {
   driveUrl:
-    "https://drive.google.com/file/d/1YwpZDnSlVP6AszUydp6XpjvmG99S09Uu/view?usp=sharing",
+    "https://drive.google.com/file/d/1CBAH5wSrc47Fb_cwND5xJIIxiztDhy1t/view?usp=sharing",
 } as const;
 
 function driveFileId(url: string) {
